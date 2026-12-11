@@ -638,17 +638,12 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
 .contact-form :is(input, textarea):focus { border-color: var(--teal); box-shadow: 0 0 0 .18rem #55bed13d; }
 .contact-form :is(input, textarea):focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
 .contact-form .form-submit {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
   gap: .62rem;
   width: 100%;
   margin-top: 1.2rem;
   padding-inline: clamp(.75rem, 2.1vw, 1.25rem);
-  text-align: left;
 }
 .form-submit img { filter: brightness(0) invert(1); }
-.form-submit-arrow { justify-self: end; color: var(--cyan); font-size: 1.15em; transition: transform .2s; }
-.form-submit:is(:hover, :focus-visible) .form-submit-arrow { transform: translate(2px, -2px); }
 .contact-form .form-status:not(:empty) { margin-top: .65rem; }
 .site-footer { position: relative; background: var(--navy); color: #d8e8f1; }
 .site-footer::before {
@@ -849,25 +844,15 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
   .nav-links { display: block; flex: none; margin-block-start: auto; border-top: 1px solid #9befff40; }
   .nav-links li, .nav-links li + li { border: 0; border-bottom: 1px solid #9befff40; }
   .nav-links a {
-    justify-content: space-between;
     min-height: clamp(3.25rem, 8.4svh, 4.5rem);
     padding: .58rem .8rem;
     font-size: clamp(1.85rem, 6.4vw, 2.65rem);
   }
-  .nav-links a::before, .nav-contact::after {
-    content: "";
-    width: .5rem;
-    height: .5rem;
-    border: solid currentColor;
-    border-width: 1px 1px 0 0;
-    transform: rotate(45deg);
-  }
-  .nav-links a::before { order: 1; margin-inline-end: .25rem; color: #8ad7ec; }
   .nav-links a::after { inset: .65rem auto .65rem 0; width: 2px; height: auto; transform: scaleY(0); }
   .nav-links a:is(:hover, :focus-visible, [aria-current])::after { transform: scaleY(1); }
   .nav-contact {
     flex: none;
-    justify-content: space-between;
+    justify-content: flex-start;
     min-height: 3.25rem;
     margin-block-end: auto;
     padding-inline: 1.05rem;
@@ -877,7 +862,6 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
     background: #a5edf7;
     box-shadow: 0 0 1.3rem #67def52a;
   }
-  .nav-contact::after { margin-inline-end: .23rem; }
   .hero-inner { padding-block: calc(var(--hero-image-height) - 3.1rem) 1.6rem; }
   .hero-copy { max-width: none; }
   .hero-media { inset: 0 0 auto; height: var(--hero-image-height); }
