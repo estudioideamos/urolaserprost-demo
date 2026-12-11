@@ -63,6 +63,32 @@ window.addEventListener('resize', scheduleCurrentLink);
 window.addEventListener('load', scheduleCurrentLink);
 scheduleCurrentLink();
 
+const motionPreference = matchMedia('(prefers-reduced-motion: no-preference)');
+const sectionObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    if (motionPreference.matches) entry.target.classList.add('enter-view');
+    sectionObserver.unobserve(entry.target);
+  }
+}, { threshold: .16 });
+
+document.querySelectorAll('.section > .shell, .machine').forEach((section) => {
+  sectionObserver.observe(section);
+});
+
+const hero = document.querySelector('.hero');
+hero.addEventListener('pointermove', (event) => {
+  if (!motionPreference.matches || event.pointerType !== 'mouse') return;
+  const { left, top } = hero.getBoundingClientRect();
+  hero.style.setProperty('--light-x', `${event.clientX - left}px`);
+  hero.style.setProperty('--light-y', `${event.clientY - top}px`);
+});
+
+hero.addEventListener('pointerleave', () => {
+  hero.style.removeProperty('--light-x');
+  hero.style.removeProperty('--light-y');
+});
+
 const form = document.querySelector('#contact-form');
 const status = document.querySelector('#contact-status');
 
