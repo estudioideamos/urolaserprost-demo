@@ -1,18 +1,13 @@
 @font-face {
-  font-family: "DM Sans";
-  src: url("assets/dm-sans.woff2") format("woff2");
+  font-family: "Public Sans";
+  src: url("assets/public-sans.woff2") format("woff2");
   font-weight: 400 800;
   font-display: swap;
 }
 @font-face {
-  font-family: "Instrument Serif";
-  src: url("assets/instrument.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("assets/instrument-italic.woff2") format("woff2");
-  font-style: italic;
+  font-family: "Big Shoulders";
+  src: url("assets/big-shoulders.woff2") format("woff2");
+  font-weight: 500 900;
   font-display: swap;
 }
 :root {
@@ -25,12 +20,12 @@
   --mist: #e9f4f8;
   --paper: #f7fbfc;
   --line: #c8dbe4;
-  --serif: "Instrument Serif", Georgia, serif;
+  --display: "Big Shoulders", "Arial Narrow", sans-serif;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
-body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.65 "DM Sans", Arial, sans-serif; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.65 "Public Sans", Arial, sans-serif; }
 section[id] { scroll-margin-top: 5.5rem; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .26em; }
@@ -63,15 +58,17 @@ button { cursor: pointer; }
 .hero-inner { display: grid; align-items: center; min-height: clamp(35rem, 47vw, 48rem); padding-block: 5.2rem; }
 .hero-copy { max-width: 46rem; }
 .eyebrow { margin: 0 0 1.23rem; color: var(--teal); font-size: .83rem; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; }
-.eyebrow span { display: inline-block; vertical-align: middle; height: 1px; width: 1.5rem; margin-inline: .4rem; background: currentColor; }
+.hero-location { white-space: nowrap; }
+.hero-location::before { content: ""; display: inline-block; vertical-align: middle; height: 1px; width: 1.5rem; margin-inline: .4rem; background: currentColor; }
 .hero .eyebrow, .benefits .eyebrow, .contact .eyebrow, .experience .eyebrow { color: var(--cyan); }
-h1, h2 { margin: 0 0 1.35rem; font-family: var(--serif); font-weight: 400; line-height: .98; letter-spacing: -.025em; text-wrap: balance; }
-h1 { font-size: clamp(4.6rem, 7.8vw, 8rem); }
-h2 { font-size: clamp(3.3rem, 6.1vw, 6rem); }
-h1 em, h2 em { color: var(--teal); font-weight: 400; }
+h1, h2 { margin: 0 0 1.35rem; font-family: var(--display); line-height: .98; letter-spacing: -.018em; text-wrap: balance; }
+h1 { font-size: clamp(4.2rem, 7.8vw, 8rem); font-weight: 850; text-transform: uppercase; }
+h2 { font-size: clamp(3.1rem, 5.65vw, 5.6rem); font-weight: 700; }
+h1 em, h2 em { color: var(--teal); font-style: normal; }
+h1 em { font-size: .78em; font-weight: 800; text-transform: none; }
 .hero em, .benefits em, .contact em, .experience em { color: var(--cyan); }
 .intro, .lead { font-size: clamp(1.08rem, 1.6vw, 1.32rem); line-height: 1.52; }
-.intro { max-width: 24rem; color: #e4f1f7; }
+.intro { max-width: 28rem; color: #e4f1f7; }
 .actions, .source-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem 1.5rem; margin-top: 1.8rem; }
 .button { display: inline-flex; justify-content: center; align-items: center; min-height: 3.4rem; padding: .7rem 1.35rem; border: 1px solid transparent; font-weight: 800; text-decoration: none; transition: background-color .2s, color .2s; }
 .button-primary { background: var(--cyan); color: var(--navy); }
@@ -97,7 +94,7 @@ h1 em, h2 em { color: var(--teal); font-weight: 400; }
 .machine figcaption strong { color: var(--cyan); }
 .experience { color: white; background: linear-gradient(90deg, #071b31db, #071b31f5 72%), url("assets/quirofano.webp") center / cover, var(--navy); }
 .experience-grid { align-items: start; }
-.experience h2 { max-width: 11ch; }
+.experience h2 { max-width: 14ch; }
 .experience-copy p { margin-top: 0; color: #d1e7f0; }
 .experience-copy .lead { color: white; }
 .benefits { background: var(--blue); color: white; }
@@ -120,7 +117,7 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
 .indication-grid p { margin: 0; color: var(--muted); }
 .faq { background: var(--mist); }
 .faq .benefits-grid { gap: clamp(2.5rem, 5vw, 5rem); }
-.faq h2 { max-width: 10ch; }
+.faq h2 { max-width: 13ch; }
 .faq details, .faq-list { border-color: #658ca3; }
 .faq details p { color: var(--muted); }
 .faq summary::after { color: var(--teal); }
@@ -129,7 +126,7 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
 .reviews h2 { font-size: clamp(2.8rem, 5vw, 4.8rem); margin-bottom: .75rem; }
 .rating { border-left: 1px solid #82abb9; padding-left: clamp(1.1rem, 5vw, 4.5rem); }
 .rating p { margin: .2rem 0 .75rem; }
-.rating strong { font-family: var(--serif); font-weight: 400; font-size: 3.5rem; line-height: 1; }
+.rating strong { font-family: var(--display); font-weight: 750; font-size: 3.5rem; line-height: 1; }
 .stars { color: #0b5874; letter-spacing: .13em; margin-left: .65rem; }
 .contact { background: var(--navy); color: white; }
 .contact-grid { align-items: start; }
@@ -139,7 +136,7 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
 .contact-list dt { color: var(--cyan); font-weight: 750; }
 .contact-list dd { margin: 0; overflow-wrap: anywhere; }
 .contact-form { padding: clamp(1.25rem, 3vw, 2.65rem); background: var(--paper); color: var(--ink); }
-.contact-form h3 { font: 2.5rem/1 var(--serif); margin-bottom: .45rem; }
+.contact-form h3 { font: 700 2.4rem/1 var(--display); margin-bottom: .55rem; }
 .contact-form p { margin: 0 0 1rem; color: var(--muted); }
 .contact-form label { display: block; margin-top: .8rem; font-weight: 750; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
@@ -170,8 +167,9 @@ textarea { display: block; resize: vertical; }
   .hero-media { inset: 0 0 auto; height: 19.5rem; }
   .hero-photo { object-position: center 44%; }
   .hero::before { background: linear-gradient(0deg, var(--navy) 1%, var(--navy) calc(100% - 20rem), #071b31b5 calc(100% - 14.6rem), transparent calc(100% - 9rem)); }
-  h1 { font-size: clamp(3.65rem, 10vw, 5.8rem); text-wrap: initial; }
-  .hero .eyebrow { margin-bottom: .8rem; }
+  h1 { font-size: clamp(3rem, 12vw, 5.8rem); text-wrap: initial; }
+  .hero .eyebrow { margin-bottom: .8rem; font-size: .76rem; }
+  .hero-location::before { width: .9rem; }
   .actions { margin-top: 1.25rem; }
   .summary-grid, .technique-grid, .benefits-grid, .contact-grid, .experience-grid, .section-heading, .reviews-grid { grid-template-columns: 1fr; }
   .summary li, .summary li:last-child { padding: .8rem 0; border: 0; }
