@@ -1,6 +1,8 @@
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#nav');
 const header = menuButton.closest('header');
+const hero = document.querySelector('.hero');
+const motionPreference = matchMedia('(prefers-reduced-motion: no-preference)');
 const destinations = Array.from(navigation.querySelectorAll('a'), (link) => ({
   link,
   section: document.querySelector(link.hash),
@@ -11,11 +13,17 @@ let scrollFrame = 0;
 
 function updateCurrentLink() {
   scrollFrame = 0;
+  const scrollTop = Math.max(0, window.scrollY);
+  const scrollLength = document.scrollingElement.scrollHeight - window.innerHeight;
+  const progress = scrollLength > 0 ? Math.min(1, scrollTop / scrollLength) : 0;
+  const zoomProgress = motionPreference.matches ? Math.min(1, scrollTop / Math.min(420, hero.offsetHeight * .75)) : 0;
   const readingLine = header.offsetHeight + 24;
   const active = destinations.find(({ section }) => {
     const { top, bottom } = section.getBoundingClientRect();
     return top <= readingLine && bottom > readingLine;
   });
+  header.style.setProperty('--reading-progress', progress.toFixed(4));
+  hero.style.setProperty('--hero-zoom', (1 + zoomProgress * .055).toFixed(4));
   const nextLink = active?.link ?? null;
   if (currentLink === nextLink) return;
   currentLink?.removeAttribute('aria-current');
@@ -61,9 +69,10 @@ compactMenu.addEventListener('change', closeMenu);
 window.addEventListener('scroll', scheduleCurrentLink, { passive: true });
 window.addEventListener('resize', scheduleCurrentLink);
 window.addEventListener('load', scheduleCurrentLink);
+motionPreference.addEventListener('change', scheduleCurrentLink);
+new ResizeObserver(scheduleCurrentLink).observe(document.body);
 scheduleCurrentLink();
 
-const motionPreference = matchMedia('(prefers-reduced-motion: no-preference)');
 const sectionObserver = new IntersectionObserver((entries) => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
@@ -72,11 +81,18 @@ const sectionObserver = new IntersectionObserver((entries) => {
   }
 }, { threshold: .16 });
 
-document.querySelectorAll('.section > .shell, .machine').forEach((section) => {
+document.querySelectorAll('.section > .shell').forEach((section) => {
   sectionObserver.observe(section);
 });
 
-const hero = document.querySelector('.hero');
+const machine = document.querySelector('.machine');
+const machinePhoto = machine.querySelector('img');
+if (machinePhoto.complete && machinePhoto.naturalWidth) {
+  sectionObserver.observe(machine);
+} else {
+  machinePhoto.addEventListener('load', () => sectionObserver.observe(machine), { once: true });
+}
+
 const heroMedia = hero.querySelector('.hero-media');
 const heroPhoto = heroMedia.querySelector('.hero-photo');
 
@@ -87,26 +103,50 @@ if (!heroPhoto.complete) {
   heroPhoto.addEventListener('error', finishLoading, { once: true });
 }
 
-let lightFrame = 0;
-let lightPosition;
+function setLightPosition(element, { clientX, clientY }) {
+  const { left, top } = element.getBoundingClientRect();
+  element.style.setProperty('--light-x', `${clientX - left}px`);
+  element.style.setProperty('--light-y', `${clientY - top}px`);
+}
 
-hero.addEventListener('pointermove', (event) => {
-  if (!motionPreference.matches || event.pointerType !== 'mouse') return;
-  lightPosition = { x: event.clientX, y: event.clientY };
-  if (lightFrame) return;
-  lightFrame = requestAnimationFrame(() => {
-    lightFrame = 0;
-    const { left, top } = hero.getBoundingClientRect();
-    hero.style.setProperty('--light-x', `${lightPosition.x - left}px`);
-    hero.style.setProperty('--light-y', `${lightPosition.y - top}px`);
+function trackPointerLight(element) {
+  let frame = 0;
+  let position;
+  element.addEventListener('pointermove', (event) => {
+    if (!motionPreference.matches || event.pointerType !== 'mouse') return;
+    position = event;
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      setLightPosition(element, position);
+    });
   });
-});
+  element.addEventListener('pointerleave', () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    element.style.removeProperty('--light-x');
+    element.style.removeProperty('--light-y');
+  });
+}
 
-hero.addEventListener('pointerleave', () => {
-  cancelAnimationFrame(lightFrame);
-  lightFrame = 0;
-  hero.style.removeProperty('--light-x');
-  hero.style.removeProperty('--light-y');
+trackPointerLight(hero);
+const indicationGrid = document.querySelector('.indication-grid');
+indicationGrid.querySelectorAll('article').forEach(trackPointerLight);
+let highlightedCard;
+let highlightTimer;
+indicationGrid.addEventListener('pointerup', (event) => {
+  const card = event.target.closest('article');
+  if (!card || event.pointerType !== 'touch') return;
+  clearTimeout(highlightTimer);
+  highlightedCard?.classList.remove('is-touched');
+  highlightedCard = card;
+  setLightPosition(card, event);
+  card.classList.add('is-touched');
+  highlightTimer = setTimeout(() => {
+    card.classList.remove('is-touched');
+    card.style.removeProperty('--light-x');
+    card.style.removeProperty('--light-y');
+  }, 380);
 });
 
 const reviews = document.querySelector('[data-review-carousel]');
@@ -130,6 +170,7 @@ function firstReviewOnPage() {
 
 function showReviews(index, announce = false) {
   const pages = Math.ceil(reviewItems.length / reviewsPerPage);
+  if (index !== reviewPage) reviewList.dataset.direction = index > reviewPage ? 'next' : 'previous';
   reviewPage = (index + pages) % pages;
   const first = firstReviewOnPage();
   const end = Math.min(first + reviewsPerPage, reviewItems.length);
@@ -156,16 +197,42 @@ function pauseReviews() {
   clearTimeout(reviewTimer);
 }
 
-reviewList.dataset.ready = '';
 reviewControls.hidden = false;
 showReviews(0);
+
+function stepReviews(step) {
+  pauseReviews();
+  showReviews(reviewPage + step, true);
+}
 
 reviewControls.addEventListener('click', (event) => {
   const step = event.target.closest('[data-review-step]');
   if (!step) return;
-  pauseReviews();
-  showReviews(reviewPage + Number(step.dataset.reviewStep), true);
+  stepReviews(Number(step.dataset.reviewStep));
 });
+
+let swipeStart;
+let lastSwipe = -Infinity;
+reviewList.addEventListener('pointerdown', (event) => {
+  if (event.pointerType !== 'touch' || !event.isPrimary) return;
+  swipeStart = event;
+});
+reviewList.addEventListener('pointercancel', () => {
+  swipeStart = undefined;
+});
+reviewList.addEventListener('pointerup', (event) => {
+  if (!swipeStart || swipeStart.pointerId !== event.pointerId) return;
+  const dx = event.clientX - swipeStart.clientX;
+  const dy = event.clientY - swipeStart.clientY;
+  swipeStart = undefined;
+  if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+  lastSwipe = performance.now();
+  stepReviews(dx < 0 ? 1 : -1);
+});
+reviewList.addEventListener('click', (event) => {
+  if (performance.now() - lastSwipe < 350) event.preventDefault();
+}, true);
+
 wideReviews.addEventListener('change', (event) => {
   const first = firstReviewOnPage();
   reviewsPerPage = event.matches ? 3 : 2;
