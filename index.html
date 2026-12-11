@@ -17,7 +17,7 @@
   <link rel="preload" as="image" href="assets/consulta-marcelo.webp" media="(width > 768px)">
   <link rel="preload" as="image" href="assets/consulta-marcelo-mobile.webp" media="(width <= 768px)">
   <link rel="preload" as="font" type="font/woff2" href="assets/big-shoulders.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="main.js?v=3" defer></script>
   <script type="application/ld+json">
   {
@@ -71,13 +71,12 @@
             <a class="text-link" href="#tecnica">Conocé la técnica</a>
           </div>
         </div>
-        <figure class="hero-media">
+        <div class="hero-media">
           <picture>
             <source media="(max-width: 48rem)" srcset="assets/consulta-marcelo-mobile.webp">
-            <img class="hero-photo" src="assets/consulta-marcelo.webp" width="1536" height="1024" alt="Escena ilustrativa del médico con un paciente en el consultorio" fetchpriority="high">
+            <img class="hero-photo" src="assets/consulta-marcelo.webp" width="1536" height="1024" alt="Médico y paciente conversan en el consultorio" fetchpriority="high">
           </picture>
-          <figcaption>Escena ilustrativa generada con IA</figcaption>
-        </figure>
+        </div>
       </div>
     </section>
     <div class="summary">
@@ -154,9 +153,10 @@
     </section>
 
     <section class="section indications" id="indicaciones" aria-labelledby="indicaciones-titulo" tabindex="-1">
-      <div class="shell">
-        <div class="section-heading">
-          <div><p class="eyebrow">Indicaciones</p><h2 id="indicaciones-titulo">¿Cuándo se considera <em>la cirugía?</em></h2></div>
+      <div class="shell indications-layout">
+        <div class="indications-heading">
+          <p class="eyebrow">Indicaciones</p>
+          <h2 id="indicaciones-titulo">¿Cuándo se considera <em>la cirugía?</em></h2>
           <p class="lead">En consulta, el equipo evalúa tus síntomas, el tamaño de la próstata y la respuesta a los tratamientos previos.</p>
         </div>
         <div class="indication-grid">
@@ -240,12 +240,13 @@
     <div class="shell footer-inner">
       <a class="logo" href="#inicio"><img src="assets/logo.png" alt="Uro Laser Prost, inicio" width="1399" height="229" loading="lazy"></a>
       <nav class="socials" aria-label="Redes del Dr. Marcelo Malventano">
-        <a href="https://x.com/MalventanoM" aria-label="X del Dr. Marcelo Malventano">X</a>
-        <a href="https://www.instagram.com/litiasisrenal2020/" aria-label="Instagram del Dr. Marcelo Malventano">Instagram</a>
-        <a href="https://www.youtube.com/channel/UCKD-8YdMj6t5zLSD4PapFFw" aria-label="YouTube del Dr. Marcelo Malventano">YouTube</a>
+        <a href="https://x.com/MalventanoM" aria-label="X del Dr. Marcelo Malventano" title="X"><img src="assets/social-x.png" width="96" height="98" alt=""></a>
+        <a href="https://www.instagram.com/litiasisrenal2020/" aria-label="Instagram del Dr. Marcelo Malventano" title="Instagram"><img src="assets/social-instagram.png" width="96" height="96" alt=""></a>
+        <a href="https://www.youtube.com/channel/UCKD-8YdMj6t5zLSD4PapFFw" aria-label="YouTube del Dr. Marcelo Malventano" title="YouTube"><img src="assets/social-youtube.svg" width="888" height="612" alt=""></a>
       </nav>
-      <a href="https://www.ideamos.com.ar/">Desarrollo de Estudio Ideamos</a>
-      <a href="#inicio">Volver al inicio</a>
+      <a class="agency-credit" href="https://ideamos.com.ar/" aria-label="Diseño y desarrollo por Estudio Ideamos">
+        <span>Diseño y desarrollo</span><img src="assets/ideamos-logo.webp" alt="Ideamos" width="870" height="213">
+      </a>
     </div>
   </footer>
 </body>
