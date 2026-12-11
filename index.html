@@ -17,8 +17,8 @@
   <link rel="preload" as="image" href="assets/consulta.webp" media="(width > 768px)">
   <link rel="preload" as="image" href="assets/consulta-mobile.webp" media="(width <= 768px)">
   <link rel="preload" as="font" type="font/woff2" href="assets/big-shoulders.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="main.js?v=2" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,12 +47,14 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="logo" href="#inicio"><img src="assets/logo.png" alt="Uro Laser Prost, inicio" width="1399" height="229"></a>
-      <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" hidden>Menú <span aria-hidden="true"></span></button>
+      <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" hidden>Menú <span class="menu-icon" aria-hidden="true"></span></button>
       <nav id="nav" aria-label="Navegación principal">
-        <a href="#tecnica">La técnica</a>
-        <a href="#equipo">El equipo</a>
-        <a href="#beneficios">Beneficios</a>
-        <a href="#indicaciones">Indicaciones</a>
+        <ul class="nav-links">
+          <li><a href="#tecnica">La técnica</a></li>
+          <li><a href="#equipo">El equipo</a></li>
+          <li><a href="#beneficios">Beneficios</a></li>
+          <li><a href="#indicaciones">Indicaciones</a></li>
+        </ul>
         <a href="#contacto" class="nav-contact">Contacto</a>
       </nav>
     </div>
@@ -83,7 +85,7 @@
       </ul>
     </div>
 
-    <section class="section technique" id="tecnica" aria-labelledby="tecnica-titulo">
+    <section class="section technique" id="tecnica" aria-labelledby="tecnica-titulo" tabindex="-1">
       <div class="shell technique-grid">
         <div class="technique-copy">
           <p class="eyebrow">La técnica HoLEP</p>
@@ -102,7 +104,7 @@
       </div>
     </section>
 
-    <section class="section experience" id="equipo" aria-labelledby="equipo-titulo">
+    <section class="section experience" id="equipo" aria-labelledby="equipo-titulo" tabindex="-1">
       <div class="shell experience-grid">
         <div>
           <p class="eyebrow">Formación y trayectoria</p>
@@ -115,7 +117,7 @@
       </div>
     </section>
 
-    <section class="section benefits" id="beneficios" aria-labelledby="beneficios-titulo">
+    <section class="section benefits" id="beneficios" aria-labelledby="beneficios-titulo" tabindex="-1">
       <div class="shell benefits-grid">
         <div>
           <p class="eyebrow">Ventajas del procedimiento</p>
@@ -148,7 +150,7 @@
       </div>
     </section>
 
-    <section class="section indications" id="indicaciones" aria-labelledby="indicaciones-titulo">
+    <section class="section indications" id="indicaciones" aria-labelledby="indicaciones-titulo" tabindex="-1">
       <div class="shell">
         <div class="section-heading">
           <div><p class="eyebrow">Indicaciones</p><h2 id="indicaciones-titulo">¿Cuándo se considera <em>la cirugía?</em></h2></div>
@@ -200,7 +202,7 @@
       </div>
     </section>
 
-    <section class="section contact" id="contacto" aria-labelledby="contacto-titulo">
+    <section class="section contact" id="contacto" aria-labelledby="contacto-titulo" tabindex="-1">
       <div class="shell contact-grid">
         <div>
           <p class="eyebrow">Contacto</p>
