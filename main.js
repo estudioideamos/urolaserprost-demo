@@ -116,24 +116,30 @@ const reviewControls = reviews.querySelector('.review-controls');
 const reviewPlay = reviews.querySelector('[data-review-play]');
 const reviewPosition = reviews.querySelector('.review-position');
 const reviewStatus = reviews.querySelector('[data-review-status]');
+const wideReviews = matchMedia('(min-width: 64rem)');
 
-let reviewIndex = 0;
+let reviewPage = 0;
+let reviewsPerPage = wideReviews.matches ? 3 : 2;
 let reviewTimer;
 let reviewVisible = false;
 let reviewHovered = false;
 let reviewPaused = !motionPreference.matches;
 
-function showReview(index, announce = false) {
-  reviewIndex = (index + reviewItems.length) % reviewItems.length;
+function firstReviewOnPage() {
+  return Math.max(0, Math.min(reviewPage * reviewsPerPage, reviewItems.length - reviewsPerPage));
+}
+
+function showReviews(index, announce = false) {
+  const pages = Math.ceil(reviewItems.length / reviewsPerPage);
+  reviewPage = (index + pages) % pages;
+  const first = firstReviewOnPage();
+  const end = Math.min(first + reviewsPerPage, reviewItems.length);
   reviewItems.forEach((item, itemIndex) => {
-    const current = itemIndex === reviewIndex;
-    item.toggleAttribute('data-current', current);
-    item.setAttribute('aria-hidden', String(!current));
+    item.hidden = itemIndex < first || itemIndex >= end;
   });
-  reviewPosition.textContent = `${reviewIndex + 1} / ${reviewItems.length}`;
+  reviewPosition.textContent = `${first + 1}–${end} de ${reviewItems.length}`;
   if (announce) {
-    const comment = reviewItems[reviewIndex].querySelector('p').textContent;
-    reviewStatus.textContent = `Reseña ${reviewIndex + 1} de ${reviewItems.length}. ${comment}`;
+    reviewStatus.textContent = `Testimonios ${first + 1} a ${end} de ${reviewItems.length}.`;
   }
 }
 
@@ -141,7 +147,7 @@ function scheduleReview() {
   clearTimeout(reviewTimer);
   if (reviewPaused || !reviewVisible || reviewHovered || document.hidden) return;
   reviewTimer = setTimeout(() => {
-    showReview(reviewIndex + 1);
+    showReviews(reviewPage + 1);
     scheduleReview();
   }, 7200);
 }
@@ -154,16 +160,22 @@ function pauseReviews(paused) {
 
 reviewList.dataset.ready = '';
 reviewControls.hidden = false;
-showReview(0);
+showReviews(0);
 pauseReviews(reviewPaused);
 
 reviewControls.addEventListener('click', (event) => {
   const step = event.target.closest('[data-review-step]');
   if (!step) return;
-  showReview(reviewIndex + Number(step.dataset.reviewStep), true);
+  showReviews(reviewPage + Number(step.dataset.reviewStep), true);
   scheduleReview();
 });
 reviewPlay.addEventListener('click', () => pauseReviews(!reviewPaused));
+wideReviews.addEventListener('change', (event) => {
+  const first = firstReviewOnPage();
+  reviewsPerPage = event.matches ? 3 : 2;
+  showReviews(Math.floor(first / reviewsPerPage));
+  scheduleReview();
+});
 
 reviews.addEventListener('pointerenter', (event) => {
   if (event.pointerType !== 'mouse') return;

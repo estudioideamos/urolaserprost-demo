@@ -22,8 +22,8 @@
         imagesrcset="assets/consulta-480.avif 480w, assets/consulta-800.avif 800w, assets/consulta-1120.avif 1120w, assets/consulta-1536.avif 1536w"
         imagesizes="(max-width: 48rem) 100vw, (max-aspect-ratio: 5/3) 68vw, 60vw" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/big-shoulders.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=9">
-  <script src="main.js?v=5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=10">
+  <script src="main.js?v=6" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -209,34 +209,77 @@
     </section>
 
     <section class="reviews" id="opiniones" aria-labelledby="opiniones-titulo">
-      <div class="shell reviews-grid">
-        <div>
-          <p class="eyebrow">Experiencias de pacientes</p>
-          <h2 id="opiniones-titulo">Opiniones <em>en Google.</em></h2>
-          <p>Dr. Marcelo Malventano, urólogo.</p>
-          <p class="rating"><strong>5,0</strong> de 5 <span class="stars" aria-hidden="true">★★★★★</span><br>31 reseñas en Google Maps</p>
-          <a class="text-link" href="https://www.google.com/maps?cid=11417779041001538476&amp;hl=es&amp;gl=AR">Leer reseñas en Google Maps</a>
+      <div class="shell">
+        <div class="reviews-heading">
+          <div>
+            <p class="eyebrow">Experiencias de pacientes</p>
+            <h2 id="opiniones-titulo">Opiniones <em>en Google.</em></h2>
+            <p>Dr. Marcelo Malventano, urólogo.</p>
+          </div>
+          <div class="review-rating">
+            <p class="rating"><strong>5,0</strong> de 5 <span class="stars" aria-hidden="true">★★★★★</span><br>31 reseñas en Google Maps</p>
+            <a class="text-link" href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x95bcc9d41afcb47d:0x9e74198b36cc03ac!9m1!1b1?hl=es">Leer reseñas en Google Maps</a>
+          </div>
         </div>
         <div class="review-carousel" data-review-carousel role="group" aria-label="Reseñas de pacientes">
-          <p class="review-source">Resúmenes de reseñas de Google Maps</p>
           <ul class="review-list" id="review-list">
-            <li><p>Tuvo una experiencia positiva con HoLEP y valoró que el equipo estuviera presente para responder sus dudas.</p><span>O. G. <span aria-hidden="true">·</span> 5 estrellas</span></li>
-            <li><p>Eligió HoLEP después de conversar sobre sus opciones. Destacó el seguimiento que recibió hasta el alta.</p><span>J. V. <span aria-hidden="true">·</span> 5 estrellas</span></li>
-            <li><p>Agradeció al equipo por su trato amable y profesional durante su cirugía prostática con HoLEP.</p><span>E. C. <span aria-hidden="true">·</span> 5 estrellas</span></li>
-            <li><p>Describió su cirugía láser de próstata como un proceso sencillo y valoró la atención del médico al momento del alta.</p><span>J. A. <span aria-hidden="true">·</span> 5 estrellas</span></li>
-            <li><p>Destacó la empatía del equipo y el profesionalismo con el que lo atendieron para su cirugía prostática con láser de holmio.</p><span>F. G. <span aria-hidden="true">·</span> 5 estrellas</span></li>
-            <li><p>Contó que se sintió cómodo durante su operación con HoLEP y que la experiencia fue mejor de lo que esperaba.</p><span>M. C. <span aria-hidden="true">·</span> 5 estrellas</span></li>
-            <li><p>Valoró que la primera consulta fuera clara y que el médico le explicara las opciones antes de avanzar.</p><span>C. C. <span aria-hidden="true">·</span> 5 estrellas</span></li>
-            <li><p>Destacó el trato atento y humano del médico desde el primer contacto.</p><span>P. G. <span aria-hidden="true">·</span> 5 estrellas</span></li>
-            <li><p>Se sintió acompañado y bien atendido, tanto antes de la operación como durante la recuperación.</p><span>D. F. <span aria-hidden="true">·</span> 5 estrellas</span></li>
-            <li><p>Agradeció el trato cercano del médico y del equipo, que le transmitieron tranquilidad cuando más la necesitaba.</p><span>G. B. <span aria-hidden="true">·</span> 5 estrellas</span></li>
+            <li class="review-card">
+              <span class="review-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+              <blockquote>“Mi experiencia fue mas que positiva, tuve una operación mediante tecnica Holep.”</blockquote>
+              <div class="review-author"><span class="review-avatar" aria-hidden="true">OG</span><p><strong>Oscar G.</strong><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2xwR2JGaHRkVEl0U3pSbmFWZFVXRlJyVFhkUk4yYxAB!2m1!1s0x0:0x9e74198b36cc03ac!3m1!1s2@1:CAIQACodChtycF9oOlpGbFhtdTItSzRnaVdUWFRrTXdRN2c%7C%7C?hl=es" aria-label="Ver la reseña de Oscar G. en Google Maps">Google Maps</a></p></div>
+            </li>
+            <li class="review-card">
+              <span class="review-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+              <blockquote>“Agradezco al Dr. y su equipo su idoneidad y apoyo profesional encomiable.”</blockquote>
+              <div class="review-author"><span class="review-avatar" aria-hidden="true">JV</span><p><strong>Julio V.</strong><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2pOcmNqZDVYMWhZYjJOTk5scDBSRXhmVGtWWlIwRRAB!2m1!1s0x0:0x9e74198b36cc03ac!3m1!1s2@1:CAIQACodChtycF9oOjNrcjd5X1hYb2NNNlp0RExfTkVZR0E%7C%7C?hl=es" aria-label="Ver la reseña de Julio V. en Google Maps">Google Maps</a></p></div>
+            </li>
+            <li class="review-card">
+              <span class="review-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+              <blockquote>“Todo excelente. Muy práctico y totalmente indoloro el proceso de operación de prostata con láser.”</blockquote>
+              <div class="review-author"><span class="review-avatar" aria-hidden="true">JA</span><p><strong>Jorge A.</strong><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25SV2NrOW9SbnB6VVZsRU5GZFZNSGhIT1hSNk4xRRAB!2m1!1s0x0:0x9e74198b36cc03ac!3m1!1s2@1:CAIQACodChtycF9oOnRWck9oRnpzUVlENFdVMHhHOXR6N1E%7C%7C?hl=es" aria-label="Ver la reseña de Jorge A. en Google Maps">Google Maps</a></p></div>
+            </li>
+            <li class="review-card">
+              <span class="review-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+              <blockquote>“Realmente me sorprendió lo cómoda que fue la operación”</blockquote>
+              <div class="review-author"><span class="review-avatar" aria-hidden="true">MC</span><p><strong>Marcelo C.</strong><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tkeVVuSlBWakptUVd4dU1rSndjSGx0VTJsTE0xRRAB!2m1!1s0x0:0x9e74198b36cc03ac!3m1!1s2@1:CAIQACodChtycF9oOkdyUnJPVjJmQWxuMkJwcHltU2lLM1E%7C%7C?hl=es" aria-label="Ver la reseña de Marcelo C. en Google Maps">Google Maps</a></p></div>
+            </li>
+            <li class="review-card">
+              <span class="review-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+              <blockquote>“Primer entrevista clara, y directa. Me informó todas las posibilidades.”</blockquote>
+              <div class="review-author"><span class="review-avatar" aria-hidden="true">CC</span><p><strong>Cave canem</strong><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25wQ2MxcG9iRXB2ZGpBMlNESjNUVzB5YUdKcGVIYxAB!2m1!1s0x0:0x9e74198b36cc03ac!3m1!1s2@1:CAIQACodChtycF9oOnpCc1pobEpvdjA2SDJ3TW0yaGJpeHc%7C%7C?hl=es" aria-label="Ver la reseña de Cave canem en Google Maps">Google Maps</a></p></div>
+            </li>
+            <li class="review-card">
+              <span class="review-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+              <blockquote>“un excelente profesional y desde lo humano muy atento desde el primer momento.”</blockquote>
+              <div class="review-author"><span class="review-avatar" aria-hidden="true">PG</span><p><strong>Paulo G.</strong><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25oQlFVcDNYekpLUkhWV2FIZGxVRTVRV1dVeGVtYxAB!2m1!1s0x0:0x9e74198b36cc03ac!3m1!1s2@1:CAIQACodChtycF9oOnhBQUp3XzJKRHVWaHdlUE5QWWUxemc%7C%7C?hl=es" aria-label="Ver la reseña de Paulo G. en Google Maps">Google Maps</a></p></div>
+            </li>
+            <li class="review-card">
+              <span class="review-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+              <blockquote>“Quiero expresar mi más sincero agradecimiento al Dr. Malventano por mi intervención, por su profesionalismo, su dedicación”</blockquote>
+              <div class="review-author"><span class="review-avatar" aria-hidden="true">AP</span><p><strong>Andrea P.</strong><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25oVWJtc3dhbGRHYUMxTVdIZEtVbkZYTWtoYWNsRRAB!2m1!1s0x0:0x9e74198b36cc03ac!3m1!1s2@1:CAIQACodChtycF9oOnhUbmswaldGaC1MWHdKUnFXMkhaclE%7C%7C?hl=es" aria-label="Ver la reseña de Andrea P. en Google Maps">Google Maps</a></p></div>
+            </li>
+            <li class="review-card">
+              <span class="review-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+              <blockquote>“Realmente desde el primer momento me dio tranquilidad, siempre me habló muy claro sobre el método”</blockquote>
+              <div class="review-author"><span class="review-avatar" aria-hidden="true">CT</span><p><strong>Carlos T.</strong><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2taS1ZWSjVkSEpaWjFsSFpqQlljREIwTUhoaVZrRRAB!2m1!1s0x0:0x9e74198b36cc03ac!3m1!1s2@1:CAIQACodChtycF9oOkZKVVJ5dHJZZ1lHZjBYcDB0MHhiVkE%7C%7C?hl=es" aria-label="Ver la reseña de Carlos T. en Google Maps">Google Maps</a></p></div>
+            </li>
+            <li class="review-card">
+              <span class="review-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+              <blockquote>“Además de un médico calificado, es una persona amorosa, que da confianza y tranquilidad cuando uno más la necesita”</blockquote>
+              <div class="review-author"><span class="review-avatar" aria-hidden="true">GB</span><p><strong>Gaby Bv</strong><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tSWWJWRnhRek5hVFZWcE0zTlRiWGt0U1VOTWFXYxAB!2m1!1s0x0:0x9e74198b36cc03ac!3m1!1s2@1:CAIQACodChtycF9oOkRYbVFxQzNaTVVpM3NTbXktSUNMaWc%7C%7C?hl=es" aria-label="Ver la reseña de Gaby Bv en Google Maps">Google Maps</a></p></div>
+            </li>
+            <li class="review-card">
+              <span class="review-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+              <blockquote>“Desde el primer momento, tanto en el preoperatorio como en el post operatorio, me sentí acompañado, contenido y muy bien atendido.”</blockquote>
+              <div class="review-author"><span class="review-avatar" aria-hidden="true">DF</span><p><strong>Daniel F.</strong><a href="https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2pOMFpGSlZOVWxrVTFWSFZraHROamxMU0U5WWExRRAB!2m1!1s0x0:0x9e74198b36cc03ac!3m1!1s2@1:CAIQACodChtycF9oOjN0ZFJVNUlkU1VHVkhtNjlLSE9Ya1E%7C%7C?hl=es" aria-label="Ver la reseña de Daniel F. en Google Maps">Google Maps</a></p></div>
+            </li>
           </ul>
           <div class="review-controls" hidden>
             <button type="button" data-review-play aria-controls="review-list">Pausar rotación</button>
             <div class="review-steps">
-              <button type="button" data-review-step="-1" aria-controls="review-list" aria-label="Reseña anterior">Anterior</button>
-              <span class="review-position" aria-hidden="true">1 / 10</span>
-              <button type="button" data-review-step="1" aria-controls="review-list" aria-label="Reseña siguiente">Siguiente</button>
+              <button type="button" data-review-step="-1" aria-controls="review-list" aria-label="Testimonios anteriores">Anterior</button>
+              <span class="review-position" aria-hidden="true"></span>
+              <button type="button" data-review-step="1" aria-controls="review-list" aria-label="Testimonios siguientes">Siguiente</button>
             </div>
           </div>
           <p class="visually-hidden" role="status" data-review-status></p>
