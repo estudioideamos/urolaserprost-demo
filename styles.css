@@ -697,23 +697,20 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
   place-items: center;
   width: clamp(3.125rem, 4.3vw, 3.7rem);
   aspect-ratio: 1;
-  border: 1px solid #65ef9b;
   border-radius: 50%;
-  background: linear-gradient(145deg, #25d366, #0b8857);
-  box-shadow: inset 0 1px #bbffd881, 0 .45rem 1.4rem #082f2e75, 0 0 1.05rem #25d36654;
-  transition: transform .2s, box-shadow .2s, border-color .2s;
+  background: #169d53;
+  box-shadow: 0 0 .85rem #25d36642;
+  transition: box-shadow .2s;
 }
-.whatsapp-float img { width: 54%; height: auto; filter: brightness(0) invert(1) drop-shadow(0 1px 1px #07472d); }
+.whatsapp-float img { width: 54%; height: auto; filter: brightness(0) invert(1); }
 .whatsapp-float:focus-visible { outline-color: #12855d; }
-.whatsapp-float:active { transform: translateY(1px); }
+.whatsapp-float:active { box-shadow: 0 0 .55rem #25d36642; }
 
 .button:active, .nav-contact:active, .socials a:active { transform: translateY(1px); }
 .button:focus-visible { box-shadow: 0 0 1.2rem #36c9e75f; }
 @media (hover: hover) {
   .whatsapp-float:hover:not(:active) {
-    transform: translateY(-3px);
-    border-color: #9cf8b9;
-    box-shadow: inset 0 1px #bbffd881, 0 .55rem 1.6rem #072e2875, 0 0 1.5rem #25d36691;
+    box-shadow: 0 0 1.15rem #25d36668;
   }
   .faq details:not([open]):hover { border-color: #6aafc3; box-shadow: inset 0 1px #fff, 0 .6rem 1.4rem #235a7822; }
   .button:hover:not(:active), .socials a:hover:not(:active) { transform: translateY(-2px); border-color: #9befff; box-shadow: 0 .5rem 1.4rem #20bada55; }
