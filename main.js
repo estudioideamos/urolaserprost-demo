@@ -10,6 +10,8 @@ const destinations = Array.from(navigation.querySelectorAll('a'), (link) => ({
 
 let currentLink = null;
 let scrollFrame = 0;
+let currentProgress;
+let currentZoom;
 
 function updateCurrentLink() {
   scrollFrame = 0;
@@ -22,8 +24,16 @@ function updateCurrentLink() {
     const { top, bottom } = section.getBoundingClientRect();
     return top <= readingLine && bottom > readingLine;
   });
-  header.style.setProperty('--reading-progress', progress.toFixed(4));
-  hero.style.setProperty('--hero-zoom', (1 + zoomProgress * .055).toFixed(4));
+  const nextProgress = progress.toFixed(4);
+  const nextZoom = (1 + zoomProgress * .055).toFixed(4);
+  if (nextProgress !== currentProgress) {
+    header.style.setProperty('--reading-progress', nextProgress);
+    currentProgress = nextProgress;
+  }
+  if (nextZoom !== currentZoom) {
+    hero.style.setProperty('--hero-zoom', nextZoom);
+    currentZoom = nextZoom;
+  }
   const nextLink = active?.link ?? null;
   if (currentLink === nextLink) return;
   currentLink?.removeAttribute('aria-current');
@@ -36,7 +46,9 @@ function scheduleCurrentLink() {
 }
 
 function closeMenu() {
-  menuButton.setAttribute('aria-expanded', 'false');
+  if (menuButton.getAttribute('aria-expanded') === 'true') {
+    menuButton.setAttribute('aria-expanded', 'false');
+  }
 }
 
 menuButton.hidden = false;
@@ -175,7 +187,10 @@ function showReviews(index, announce = false) {
   const first = firstReviewOnPage();
   const end = Math.min(first + reviewsPerPage, reviewItems.length);
   reviewItems.forEach((item, itemIndex) => {
-    item.hidden = itemIndex < first || itemIndex >= end;
+    const active = itemIndex >= first && itemIndex < end;
+    const slot = active ? itemIndex - first : itemIndex % reviewsPerPage;
+    item.style.setProperty('--review-slot', slot + 1);
+    item.hidden = !active;
   });
   reviewPosition.textContent = `${first + 1}–${end} de ${reviewItems.length}`;
   if (announce) {
@@ -198,6 +213,7 @@ function pauseReviews() {
 }
 
 reviewControls.hidden = false;
+reviewList.classList.add('is-paginated');
 showReviews(0);
 
 function stepReviews(step) {
@@ -250,7 +266,7 @@ reviews.addEventListener('pointerleave', () => {
   scheduleReview();
 });
 reviews.addEventListener('focusin', (event) => {
-  if (event.target.matches(':focus-visible') && !reviews.contains(event.relatedTarget)) pauseReviews();
+  if (!reviews.contains(event.relatedTarget)) pauseReviews();
 });
 motionPreference.addEventListener('change', (event) => {
   if (!event.matches) pauseReviews();

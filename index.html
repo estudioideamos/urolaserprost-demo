@@ -2,7 +2,9 @@
 <html lang="es-AR">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Cirugía láser de próstata HoLEP en Buenos Aires. Conocé la técnica sin incisiones externas, sus indicaciones y el equipo de Uro Laser Prost. Consultas en CABA y Castelar.">
   <meta property="og:type" content="website">
@@ -22,12 +24,14 @@
         imagesrcset="assets/consulta-480.avif 480w, assets/consulta-800.avif 800w, assets/consulta-1120.avif 1120w, assets/consulta-1536.avif 1536w"
         imagesizes="(max-width: 48rem) 100vw, (max-aspect-ratio: 5/3) 68vw, 60vw" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/big-shoulders.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=14">
-  <script src="main.js?v=8" defer></script>
+  <link rel="stylesheet" href="styles.css?v=15">
+  <script src="main.js?v=9" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
+    "@id": "https://estudioideamos.github.io/urolaserprost-demo/#pagina",
+    "url": "https://estudioideamos.github.io/urolaserprost-demo/",
     "name": "Cirugía láser de próstata HoLEP en Buenos Aires",
     "inLanguage": "es-AR",
     "mainEntity": {
@@ -43,12 +47,25 @@
     },
     "publisher": {
       "@type": "MedicalOrganization",
+      "@id": "https://urolaserprost.com.ar/#organizacion",
       "name": "Uro Laser Prost",
       "url": "https://urolaserprost.com.ar/",
+      "logo": "https://estudioideamos.github.io/urolaserprost-demo/assets/logo-ulr.webp",
       "telephone": "+54 9 11 5832-8989",
       "email": "info@urolaserprost.com.ar",
       "medicalSpecialty": "https://schema.org/Urologic",
       "areaServed": ["Ciudad Autónoma de Buenos Aires", "Castelar"]
+    },
+    "mentions": {
+      "@type": "Person",
+      "@id": "https://urolaserprost.com.ar/#marcelo-malventano",
+      "name": "Marcelo Malventano",
+      "jobTitle": "Urólogo",
+      "sameAs": [
+        "https://x.com/MalventanoM",
+        "https://www.instagram.com/litiasisrenal2020/",
+        "https://www.youtube.com/channel/UCKD-8YdMj6t5zLSD4PapFFw"
+      ]
     }
   }
   </script>
@@ -57,7 +74,7 @@
   <a class="skip" href="#contenido">Ir al contenido</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="logo" href="#inicio"><img src="assets/logo-ulr.webp" alt="Uro Laser Prost, inicio" width="448" height="73"></a>
+      <a class="logo" href="#inicio"><img src="assets/logo-ulr.webp" srcset="assets/logo-ulr-240.webp 240w, assets/logo-ulr.webp 448w" sizes="(max-width: 48rem) 11.4rem, 12.1rem" alt="Uro Laser Prost, inicio" width="448" height="73"></a>
       <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" hidden>Menú <span class="menu-icon" aria-hidden="true"></span></button>
       <nav id="nav" aria-label="Navegación principal">
         <ul class="nav-links">
@@ -70,7 +87,7 @@
       </nav>
     </div>
   </header>
-  <main id="contenido">
+  <main id="contenido" tabindex="-1">
     <section class="hero" id="inicio" aria-labelledby="titulo">
       <div class="shell hero-inner">
         <div class="hero-copy">
@@ -116,7 +133,7 @@
         </div>
         <figure class="machine">
           <div class="machine-visual">
-            <div class="machine-light"><img src="assets/equipo.webp" width="850" height="768" loading="lazy" decoding="async" alt="Equipo Cyber Ho de láser de holmio"></div>
+            <div class="machine-light"><img src="assets/equipo.webp" srcset="assets/equipo-520.webp 520w, assets/equipo.webp 850w" sizes="(max-width: 48rem) min(calc(100vw - 2.4rem), 25rem), min(42vw, 33rem)" width="850" height="768" loading="lazy" decoding="async" alt="Equipo Cyber Ho de láser de holmio"></div>
             <svg class="machine-contour" viewBox="0 0 850 768" aria-hidden="true" focusable="false">
               <defs>
                 <path id="machine-outline" pathLength="100" d="M649 141C666 142 681 140 688 158C701 185 706 221 704 266L691 514C688 570 683 594 646 616C656 624 661 639 659 652C656 668 642 674 626 669C610 666 600 657 600 642L602 624C562 629 516 631 476 633C501 643 506 675 494 689C481 705 451 710 440 689C431 674 432 652 443 639L438 634C391 622 348 614 303 600L293 600C305 608 311 627 306 644C303 661 288 669 273 663C255 659 248 646 250 630C250 618 255 609 263 602L246 601L246 201C246 180 268 169 303 160C365 143 446 132 544 137L543 11Q543 1 554 1L642 9Q651 10 651 19L651 132Q651 138 649 141Z"/>
@@ -309,13 +326,13 @@
             <div><dt>Email</dt><dd><a href="mailto:info@urolaserprost.com.ar">info@urolaserprost.com.ar</a></dd></div>
           </dl>
         </div>
-        <form id="contact-form" class="contact-form" aria-labelledby="contact-form-title" hidden>
+        <form id="contact-form" class="contact-form" aria-labelledby="contact-form-title" method="post" hidden>
           <div class="form-heading">
             <div>
               <h3 id="contact-form-title">Dejanos tu consulta</h3>
               <p>Al continuar, se abre WhatsApp con tu mensaje listo para enviar.</p>
             </div>
-            <span class="form-brand"><img src="assets/iso.png" width="28" height="28" alt="" loading="lazy" decoding="async"></span>
+            <span class="form-brand"><img src="assets/iso.webp" width="28" height="28" alt="" loading="lazy" decoding="async"></span>
           </div>
           <div class="form-fields">
             <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" maxlength="120" required></div>
@@ -337,7 +354,7 @@
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <a class="logo" href="#inicio"><img src="assets/logo-ulr.webp" alt="Uro Laser Prost, inicio" width="448" height="73" loading="lazy" decoding="async"></a>
+      <a class="logo" href="#inicio"><img src="assets/logo-ulr.webp" srcset="assets/logo-ulr-240.webp 240w, assets/logo-ulr.webp 448w" sizes="13.5rem" alt="Uro Laser Prost, inicio" width="448" height="73" loading="lazy" decoding="async"></a>
       <div class="footer-details">
       <nav class="socials" aria-label="Redes del Dr. Marcelo Malventano">
         <a href="https://x.com/MalventanoM" aria-label="X del Dr. Marcelo Malventano" title="X"><img src="assets/social-x.png" width="96" height="98" alt="" loading="lazy" decoding="async"></a>

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
@@ -6,14 +7,20 @@ const productionUrl = 'https://urolaserprost.com.ar/';
 const demoUrl = 'https://estudioideamos.github.io/urolaserprost-demo/';
 const previewRobots = '<meta name="robots" content="noindex, nofollow">';
 
-const [previewHtml, css] = await Promise.all([
+const [previewHtml, css, js] = await Promise.all([
   readFile(new URL('index.html', root), 'utf8'),
   readFile(new URL('styles.css', root), 'utf8'),
+  readFile(new URL('main.js', root), 'utf8'),
 ]);
 
 if (!previewHtml.includes(previewRobots) || !previewHtml.includes(demoUrl)) {
   throw new Error('Faltan las etiquetas de la vista previa que se sustituyen para producción.');
 }
+
+const revisions = new Map([
+  ['styles.css', css],
+  ['main.js', js],
+].map(([file, content]) => [file, createHash('sha256').update(content).digest('hex').slice(0, 12)]));
 
 const html = previewHtml
   .replace(previewRobots, [
@@ -21,7 +28,8 @@ const html = previewHtml
     `  <link rel="canonical" href="${productionUrl}">`,
     `  <meta property="og:url" content="${productionUrl}">`,
   ].join('\n'))
-  .replaceAll(demoUrl, productionUrl);
+  .replaceAll(demoUrl, productionUrl)
+  .replace(/(styles\.css|main\.js)\?v=\d+/g, (_, file) => `${file}?v=${revisions.get(file)}`);
 
 const robots = [
   'User-agent: OAI-SearchBot',
@@ -51,7 +59,9 @@ await Promise.all([
   writeFile(new URL('index.html', output), html),
   writeFile(new URL('robots.txt', output), robots),
   writeFile(new URL('sitemap.xml', output), sitemap),
-  ...['styles.css', 'main.js', ...assets].map((file) =>
+  writeFile(new URL('styles.css', output), css),
+  writeFile(new URL('main.js', output), js),
+  ...[...assets].map((file) =>
     copyFile(new URL(file, root), new URL(file, output))),
 ]);
 
