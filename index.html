@@ -22,8 +22,8 @@
         imagesrcset="assets/consulta-480.avif 480w, assets/consulta-800.avif 800w, assets/consulta-1120.avif 1120w, assets/consulta-1536.avif 1536w"
         imagesizes="(max-width: 48rem) 100vw, (max-aspect-ratio: 5/3) 68vw, 60vw" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/big-shoulders.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=10">
-  <script src="main.js?v=6" defer></script>
+  <link rel="stylesheet" href="styles.css?v=11">
+  <script src="main.js?v=7" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -275,12 +275,9 @@
             </li>
           </ul>
           <div class="review-controls" hidden>
-            <button type="button" data-review-play aria-controls="review-list">Pausar rotación</button>
-            <div class="review-steps">
-              <button type="button" data-review-step="-1" aria-controls="review-list" aria-label="Testimonios anteriores">Anterior</button>
-              <span class="review-position" aria-hidden="true"></span>
-              <button type="button" data-review-step="1" aria-controls="review-list" aria-label="Testimonios siguientes">Siguiente</button>
-            </div>
+            <button type="button" data-review-step="-1" aria-controls="review-list" aria-label="Testimonios anteriores">Anterior</button>
+            <span class="review-position" aria-hidden="true"></span>
+            <button type="button" data-review-step="1" aria-controls="review-list" aria-label="Testimonios siguientes">Siguiente</button>
           </div>
           <p class="visually-hidden" role="status" data-review-status></p>
         </div>

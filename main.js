@@ -113,7 +113,6 @@ const reviews = document.querySelector('[data-review-carousel]');
 const reviewList = reviews.querySelector('.review-list');
 const reviewItems = Array.from(reviewList.children);
 const reviewControls = reviews.querySelector('.review-controls');
-const reviewPlay = reviews.querySelector('[data-review-play]');
 const reviewPosition = reviews.querySelector('.review-position');
 const reviewStatus = reviews.querySelector('[data-review-status]');
 const wideReviews = matchMedia('(min-width: 64rem)');
@@ -152,24 +151,21 @@ function scheduleReview() {
   }, 7200);
 }
 
-function pauseReviews(paused) {
-  reviewPaused = paused;
-  reviewPlay.textContent = paused ? 'Reanudar rotación' : 'Pausar rotación';
-  scheduleReview();
+function pauseReviews() {
+  reviewPaused = true;
+  clearTimeout(reviewTimer);
 }
 
 reviewList.dataset.ready = '';
 reviewControls.hidden = false;
 showReviews(0);
-pauseReviews(reviewPaused);
 
 reviewControls.addEventListener('click', (event) => {
   const step = event.target.closest('[data-review-step]');
   if (!step) return;
+  pauseReviews();
   showReviews(reviewPage + Number(step.dataset.reviewStep), true);
-  scheduleReview();
 });
-reviewPlay.addEventListener('click', () => pauseReviews(!reviewPaused));
 wideReviews.addEventListener('change', (event) => {
   const first = firstReviewOnPage();
   reviewsPerPage = event.matches ? 3 : 2;
@@ -187,10 +183,10 @@ reviews.addEventListener('pointerleave', () => {
   scheduleReview();
 });
 reviews.addEventListener('focusin', (event) => {
-  if (event.target.matches(':focus-visible') && !reviews.contains(event.relatedTarget)) pauseReviews(true);
+  if (event.target.matches(':focus-visible') && !reviews.contains(event.relatedTarget)) pauseReviews();
 });
 motionPreference.addEventListener('change', (event) => {
-  if (!event.matches) pauseReviews(true);
+  if (!event.matches) pauseReviews();
 });
 document.addEventListener('visibilitychange', scheduleReview);
 
