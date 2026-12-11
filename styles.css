@@ -29,6 +29,8 @@
   --mist: #e9f4f8;
   --paper: #f7fbfc;
   --line: #c8dbe4;
+  --section-space: clamp(2.6rem, 4.15vw, 4.1rem);
+  --section-curve: clamp(1.4rem, 3.7vw, 3.45rem);
   --technique-edge: #edf6fa;
   --benefits-edge: #0b2944;
   --reviews-edge: #e6f3f7;
@@ -288,14 +290,18 @@ h1 em { font-size: .78em; font-weight: 800; text-transform: none; }
 .summary strong { display: block; font: 700 clamp(1.48rem, 2.3vw, 2.02rem)/1.12 var(--display); }
 .summary strong em { color: var(--teal); font-style: normal; }
 .summary p { margin: .48rem 0 0; color: var(--muted); font-size: .96rem; line-height: 1.4; }
-.section { padding-block: clamp(4rem, 8.5vw, 8.75rem); }
+:where(.section, .reviews) { padding-block: var(--section-space); }
+:is(.experience, .indications, .contact) { padding-block-start: calc(var(--section-space) + var(--section-curve) / 2); }
+:is(.technique, .benefits, .reviews) { padding-block-end: calc(var(--section-space) - var(--section-curve) / 2); }
+.experience { padding-block-end: calc(var(--section-space) * .8); }
+.benefits { padding-block-start: calc(var(--section-space) * .8); }
 :is(.technique, .experience, .benefits, .indications, .faq, .reviews, .contact) { position: relative; isolation: isolate; }
 :is(.experience, .indications, .contact)::after {
   content: "";
   position: absolute;
   inset: 0 0 auto;
   z-index: -1;
-  height: clamp(1.4rem, 3.7vw, 3.45rem);
+  height: var(--section-curve);
   background: var(--section-edge);
   mask-image: radial-gradient(ellipse 122% 100% at var(--edge-origin, 24%) -22%, #000 99.3%, transparent 100%);
   pointer-events: none;
@@ -352,6 +358,7 @@ h1 em { font-size: .78em; font-weight: 800; text-transform: none; }
 .experience-grid { align-items: start; }
 .experience h2 { max-width: 14ch; }
 .experience-copy p { margin-top: 0; color: #d1e7f0; }
+.experience-copy p:last-child { margin-bottom: 0; }
 .experience-copy .lead { color: white; }
 .benefits { background: linear-gradient(180deg, var(--navy), transparent 34%), linear-gradient(0deg, var(--benefits-edge), transparent 32%), radial-gradient(ellipse at 90% 54%, #176388, transparent 55%), linear-gradient(145deg, #123f64, #092743); color: white; }
 .benefits-grid { align-items: start; }
@@ -368,7 +375,6 @@ details p { margin: 0 2.5rem 1.1rem 0; color: #d7e9f3; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(3.9rem, 6.5vw, 7rem);
   background: linear-gradient(0deg, var(--paper), transparent 34%), radial-gradient(ellipse at 89% 16%, #fcffff, transparent 49%), linear-gradient(125deg, #f2f9fb, #d9edf4 88%);
 }
 .indications::before {
@@ -434,7 +440,6 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(3.4rem, 6.6vw, 6.8rem);
   color: var(--ink);
   background: linear-gradient(180deg, var(--paper), transparent 35%), linear-gradient(0deg, var(--paper), transparent 27%), radial-gradient(ellipse at 18% 80%, #deeff6, transparent 55%), linear-gradient(115deg, #f6fafb, #fff 75%);
 }
@@ -513,7 +518,7 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
   color: var(--muted);
 }
 .faq details p a { color: var(--teal); }
-.reviews { background: linear-gradient(180deg, var(--paper), transparent 31%), linear-gradient(0deg, var(--reviews-edge), transparent 34%), radial-gradient(ellipse at 20% 80%, #c4e7f0, transparent 63%), linear-gradient(112deg, #e5f4f8, #f7fcfd); padding-block: clamp(2.5rem, 6vw, 5.9rem) clamp(2.25rem, 4vw, 3.4rem); }
+.reviews { background: linear-gradient(180deg, var(--paper), transparent 31%), linear-gradient(0deg, var(--reviews-edge), transparent 34%), radial-gradient(ellipse at 20% 80%, #c4e7f0, transparent 63%), linear-gradient(112deg, #e5f4f8, #f7fcfd); }
 .reviews-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1.1rem 2rem; margin-bottom: 1.65rem; }
 .reviews-heading p { margin-block: 0; }
 .review-rating { text-align: right; }
@@ -560,7 +565,7 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
   --section-edge: var(--reviews-edge);
   --edge-origin: 83%;
   overflow: hidden;
-  padding-block: clamp(3.8rem, 7.2vw, 6.2rem) clamp(1.65rem, 3vw, 2.6rem);
+  padding-block-end: calc(var(--section-space) * .7);
   background: linear-gradient(0deg, var(--navy), transparent 32%), radial-gradient(ellipse at 90% 82%, #174568, transparent 62%), var(--navy);
   color: white;
 }
@@ -846,7 +851,6 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
   .actions { margin-top: 1.25rem; }
   .hero .actions { gap: .6rem .7rem; margin-top: 1.12rem; }
   .hero .actions > a { min-height: 3rem; padding-inline: .74rem; font-size: .91rem; }
-  .section:not(.contact, .reviews) { padding-block: clamp(2.85rem, 8vw, 4.4rem); }
   .summary-grid, .technique-grid, .benefits-grid, .contact-grid, .experience-grid, .indications-layout, .faq-layout { grid-template-columns: 1fr; }
   .technique-grid, .benefits-grid, .contact-grid, .experience-grid, .indications-layout, .faq-layout { gap: clamp(1.7rem, 5vw, 2.5rem); }
   .faq::before { inset: -10% -10% 50% -30%; }
@@ -857,7 +861,6 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
   .machine-visual { width: min(100%, 25rem); }
   .review-rating { text-align: left; }
   .contact-list div { grid-template-columns: 5.55rem minmax(0, 1fr); }
-  .contact { padding-block: clamp(3.5rem, 9vw, 4.5rem) 1.5rem; }
   .contact-form .form-submit { font-size: .91rem; }
   .footer-inner { grid-template-columns: 1fr; justify-items: center; gap: 1rem; }
   .footer-details { justify-content: center; }
