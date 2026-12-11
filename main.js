@@ -77,14 +77,24 @@ document.querySelectorAll('.section > .shell, .machine').forEach((section) => {
 });
 
 const hero = document.querySelector('.hero');
+let lightFrame = 0;
+let lightPosition;
+
 hero.addEventListener('pointermove', (event) => {
   if (!motionPreference.matches || event.pointerType !== 'mouse') return;
-  const { left, top } = hero.getBoundingClientRect();
-  hero.style.setProperty('--light-x', `${event.clientX - left}px`);
-  hero.style.setProperty('--light-y', `${event.clientY - top}px`);
+  lightPosition = { x: event.clientX, y: event.clientY };
+  if (lightFrame) return;
+  lightFrame = requestAnimationFrame(() => {
+    lightFrame = 0;
+    const { left, top } = hero.getBoundingClientRect();
+    hero.style.setProperty('--light-x', `${lightPosition.x - left}px`);
+    hero.style.setProperty('--light-y', `${lightPosition.y - top}px`);
+  });
 });
 
 hero.addEventListener('pointerleave', () => {
+  cancelAnimationFrame(lightFrame);
+  lightFrame = 0;
   hero.style.removeProperty('--light-x');
   hero.style.removeProperty('--light-y');
 });

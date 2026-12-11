@@ -6,3 +6,4 @@ qa-*.cjs
 font-reference.css
 assets/portada*.webp
 assets/equipo.png
+dist/
