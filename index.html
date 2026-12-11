@@ -22,8 +22,8 @@
         imagesrcset="assets/consulta-480.avif 480w, assets/consulta-800.avif 800w, assets/consulta-1120.avif 1120w, assets/consulta-1536.avif 1536w"
         imagesizes="(max-width: 48rem) 100vw, (max-aspect-ratio: 5/3) 68vw, 60vw" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/big-shoulders.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script src="main.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script src="main.js?v=5" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -83,6 +83,7 @@
           </div>
         </div>
         <div class="hero-media">
+          <span class="hero-loader" aria-hidden="true"></span>
           <picture>
             <source type="image/avif"
                     srcset="assets/consulta-480.avif 480w, assets/consulta-800.avif 800w, assets/consulta-1120.avif 1120w, assets/consulta-1536.avif 1536w"
@@ -212,11 +213,33 @@
         <div>
           <p class="eyebrow">Experiencias de pacientes</p>
           <h2 id="opiniones-titulo">Opiniones <em>en Google.</em></h2>
-          <p>Perfil del Dr. Marcelo Malventano, urólogo.</p>
-        </div>
-        <div class="rating">
-          <p><strong>5,0</strong> de 5 <span class="stars" aria-hidden="true">★★★★★</span></p>
+          <p>Dr. Marcelo Malventano, urólogo.</p>
+          <p class="rating"><strong>5,0</strong> de 5 <span class="stars" aria-hidden="true">★★★★★</span><br>31 reseñas en Google Maps</p>
           <a class="text-link" href="https://www.google.com/maps?cid=11417779041001538476&amp;hl=es&amp;gl=AR">Leer reseñas en Google Maps</a>
+        </div>
+        <div class="review-carousel" data-review-carousel role="group" aria-label="Reseñas de pacientes">
+          <p class="review-source">Resúmenes de reseñas de Google Maps</p>
+          <ul class="review-list" id="review-list">
+            <li><p>Tuvo una experiencia positiva con HoLEP y valoró que el equipo estuviera presente para responder sus dudas.</p><span>O. G. <span aria-hidden="true">·</span> 5 estrellas</span></li>
+            <li><p>Eligió HoLEP después de conversar sobre sus opciones. Destacó el seguimiento que recibió hasta el alta.</p><span>J. V. <span aria-hidden="true">·</span> 5 estrellas</span></li>
+            <li><p>Agradeció al equipo por su trato amable y profesional durante su cirugía prostática con HoLEP.</p><span>E. C. <span aria-hidden="true">·</span> 5 estrellas</span></li>
+            <li><p>Describió su cirugía láser de próstata como un proceso sencillo y valoró la atención del médico al momento del alta.</p><span>J. A. <span aria-hidden="true">·</span> 5 estrellas</span></li>
+            <li><p>Destacó la empatía del equipo y el profesionalismo con el que lo atendieron para su cirugía prostática con láser de holmio.</p><span>F. G. <span aria-hidden="true">·</span> 5 estrellas</span></li>
+            <li><p>Contó que se sintió cómodo durante su operación con HoLEP y que la experiencia fue mejor de lo que esperaba.</p><span>M. C. <span aria-hidden="true">·</span> 5 estrellas</span></li>
+            <li><p>Valoró que la primera consulta fuera clara y que el médico le explicara las opciones antes de avanzar.</p><span>C. C. <span aria-hidden="true">·</span> 5 estrellas</span></li>
+            <li><p>Destacó el trato atento y humano del médico desde el primer contacto.</p><span>P. G. <span aria-hidden="true">·</span> 5 estrellas</span></li>
+            <li><p>Se sintió acompañado y bien atendido, tanto antes de la operación como durante la recuperación.</p><span>D. F. <span aria-hidden="true">·</span> 5 estrellas</span></li>
+            <li><p>Agradeció el trato cercano del médico y del equipo, que le transmitieron tranquilidad cuando más la necesitaba.</p><span>G. B. <span aria-hidden="true">·</span> 5 estrellas</span></li>
+          </ul>
+          <div class="review-controls" hidden>
+            <button type="button" data-review-play aria-controls="review-list">Pausar rotación</button>
+            <div class="review-steps">
+              <button type="button" data-review-step="-1" aria-controls="review-list" aria-label="Reseña anterior">Anterior</button>
+              <span class="review-position" aria-hidden="true">1 / 10</span>
+              <button type="button" data-review-step="1" aria-controls="review-list" aria-label="Reseña siguiente">Siguiente</button>
+            </div>
+          </div>
+          <p class="visually-hidden" role="status" data-review-status></p>
         </div>
       </div>
     </section>
