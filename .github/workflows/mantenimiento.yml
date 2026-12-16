@@ -1,0 +1,36 @@
+name: Mantenimiento preventivo
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 10 * * 2"
+  pull_request:
+    paths:
+      - "**/*.html"
+      - "**/*.php"
+      - "**/package*.json"
+      - ".github/workflows/mantenimiento.yml"
+permissions:
+  contents: read
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Comprobar recursos y formularios HTML sin cifrado
+        run: |
+          python3 - <<'PYTHON'
+          from html.parser import HTMLParser
+          import subprocess
+          class Check(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  key = {'script':'src', 'iframe':'src', 'form':'action', 'link':'href'}.get(tag)
+                  if key and (dict(attrs).get(key) or '').strip().lower().startswith('http://'):
+                      raise SystemExit(f"Recurso HTTP en {path}, línea {self.getpos()[0]}")
+          for path in subprocess.check_output(['git','ls-files','-z','*.html']).decode().split('\0'):
+              if path:
+                  with open(path, encoding='utf-8', errors='replace') as source:
+                      Check().feed(source.read())
+          PYTHON
