@@ -10,6 +10,12 @@
   font-weight: 600;
   font-display: swap;
 }
+@font-face {
+  font-family: Oswald;
+  src: url("assets/oswald.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
 :root {
   --navy: #10263a;
   --blue: #25465f;
@@ -174,7 +180,14 @@ main { scroll-margin-block-start: var(--header-height); }
   border-radius: 50%;
   box-shadow: inset 0 0 1.2rem #73ddfa26, 0 0 1.2rem #73ddfa48;
 }
-.eyebrow { margin: 0 0 1.23rem; color: var(--teal); font-size: .83rem; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; }
+.eyebrow {
+  margin: 0 0 1.23rem;
+  color: var(--teal);
+  font: 300 .875rem/1.6 Oswald, var(--display);
+  text-transform: uppercase;
+  letter-spacing: clamp(2.5px, .52vw, 7px);
+}
+.hero .eyebrow { letter-spacing: clamp(2px, .66vw, 9px); }
 .hero-location { white-space: nowrap; }
 .hero .eyebrow, .benefits .eyebrow, .contact .eyebrow, .experience .eyebrow { color: var(--cyan); }
 h1, h2 { margin: 0 0 1.2rem; font-family: var(--display); line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
@@ -839,7 +852,7 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
   .hero-media picture { mask-image: linear-gradient(#000 59%, transparent); }
   .hero-media picture::after { background: linear-gradient(180deg, #071b314f, transparent 40%); }
   h1 { font-size: clamp(1.85rem, 8.75vw, 3.85rem); margin-bottom: .8rem; }
-  .hero .eyebrow { margin-bottom: .8rem; font-size: clamp(.72rem, 3vw, .76rem); letter-spacing: .085em; }
+  .hero .eyebrow { margin-bottom: .8rem; }
   .actions { margin-top: 1.25rem; }
   .hero .actions { gap: .6rem .7rem; margin-top: 1.12rem; }
   .hero .actions > a { min-height: 3rem; padding-inline: .74rem; }
@@ -875,7 +888,6 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
 @media (max-width: 27rem) {
   .indication-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
-  .eyebrow { letter-spacing: .09em; }
 }
 @media (max-width: 23rem) {
   .hero-location { display: block; }
