@@ -255,7 +255,7 @@ form.addEventListener('submit', (event) => {
   const text = [
     `Hola, soy ${name}. Quisiera consultar con Uro Laser Prost.`,
     message,
-    email && `Email: ${email}`,
+    email && `Correo electrónico: ${email}`,
     phone && `Teléfono: ${phone}`,
   ].filter(Boolean).join('\n\n');
   const url = new URL('https://wa.me/5491158328989');
