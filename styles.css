@@ -174,8 +174,6 @@ main { scroll-margin-block-start: var(--header-height); }
 }
 .hero .eyebrow {
   max-width: fit-content;
-  padding-block-start: .8rem;
-  border-block-start: 1px solid #a7c5d28c;
   letter-spacing: clamp(2px, .42vw, 7px);
 }
 .hero-location { white-space: nowrap; }
