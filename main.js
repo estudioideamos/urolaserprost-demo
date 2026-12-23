@@ -115,52 +115,6 @@ if (!heroPhoto.complete) {
   heroPhoto.addEventListener('error', finishLoading, { once: true });
 }
 
-function setLightPosition(element, { clientX, clientY }) {
-  const { left, top } = element.getBoundingClientRect();
-  element.style.setProperty('--light-x', `${clientX - left}px`);
-  element.style.setProperty('--light-y', `${clientY - top}px`);
-}
-
-function trackPointerLight(element) {
-  let frame = 0;
-  let position;
-  element.addEventListener('pointermove', (event) => {
-    if (!motionPreference.matches || event.pointerType !== 'mouse') return;
-    position = event;
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      setLightPosition(element, position);
-    });
-  });
-  element.addEventListener('pointerleave', () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    element.style.removeProperty('--light-x');
-    element.style.removeProperty('--light-y');
-  });
-}
-
-trackPointerLight(hero);
-const indicationGrid = document.querySelector('.indication-grid');
-indicationGrid.querySelectorAll('article').forEach(trackPointerLight);
-let highlightedCard;
-let highlightTimer;
-indicationGrid.addEventListener('pointerup', (event) => {
-  const card = event.target.closest('article');
-  if (!card || event.pointerType !== 'touch') return;
-  clearTimeout(highlightTimer);
-  highlightedCard?.classList.remove('is-touched');
-  highlightedCard = card;
-  setLightPosition(card, event);
-  card.classList.add('is-touched');
-  highlightTimer = setTimeout(() => {
-    card.classList.remove('is-touched');
-    card.style.removeProperty('--light-x');
-    card.style.removeProperty('--light-y');
-  }, 380);
-});
-
 const reviews = document.querySelector('[data-review-carousel]');
 const reviewList = reviews.querySelector('.review-list');
 const reviewItems = Array.from(reviewList.children);
