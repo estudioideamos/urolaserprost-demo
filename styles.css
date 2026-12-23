@@ -104,7 +104,6 @@ main { scroll-margin-block-start: var(--header-height); }
   color: var(--cyan);
   border: 1px solid #67def588;
   border-radius: 999px;
-  font: 600 .925rem/1.4 var(--action-font);
   transition: color .2s, border-color .2s, box-shadow .2s, transform .2s;
 }
 .nav-contact:hover, .nav-contact[aria-current] { background: #d9eaf1; color: var(--navy); border-color: #d9eaf1; }
@@ -188,6 +187,11 @@ h1 em, h2 em { color: var(--teal); font-style: normal; }
 .intro { max-width: 28rem; color: #e4f1f7; }
 .hero .intro { font-size: clamp(1rem, 1.45vw, 1.2rem); }
 .actions, .source-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem 1.5rem; margin-top: 1.8rem; }
+.button, .nav-contact, .hero .actions > .text-link {
+  font: 600 .6875rem/1.7 var(--action-font);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
 .button {
   position: relative;
   isolation: isolate;
@@ -199,8 +203,6 @@ h1 em, h2 em { color: var(--teal); font-style: normal; }
   padding: .68rem 1.3rem;
   border: 1px solid transparent;
   border-radius: 999px;
-  font-family: var(--action-font);
-  font-weight: 600;
   text-align: center;
   text-decoration: none;
   transition: border-color .2s, box-shadow .2s, transform .2s;
@@ -220,8 +222,6 @@ h1 em, h2 em { color: var(--teal); font-style: normal; }
   border-radius: 999px;
   background: #10263ad9;
   color: #effbff;
-  font-family: var(--action-font);
-  font-weight: 600;
   text-decoration: none;
   transition: background-color .2s, box-shadow .2s, border-color .2s;
 }
@@ -444,7 +444,6 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
   border-color: #82b8c9;
   background: #f0f5f8;
   color: var(--ink);
-  font-size: .94rem;
 }
 .faq-list { display: grid; gap: .7rem; }
 .faq details {
@@ -843,7 +842,7 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
   .hero .eyebrow { margin-bottom: .8rem; font-size: clamp(.72rem, 3vw, .76rem); letter-spacing: .085em; }
   .actions { margin-top: 1.25rem; }
   .hero .actions { gap: .6rem .7rem; margin-top: 1.12rem; }
-  .hero .actions > a { min-height: 3rem; padding-inline: .74rem; font-size: .91rem; }
+  .hero .actions > a { min-height: 3rem; padding-inline: .74rem; }
   .summary-grid, .technique-grid, .benefits-grid, .contact-grid, .experience-grid, .indications-layout, .faq-layout { grid-template-columns: 1fr; }
   .technique-grid, .benefits-grid, .contact-grid, .experience-grid, .indications-layout, .faq-layout { gap: clamp(1.7rem, 5vw, 2.5rem); }
   .faq::before { inset: -10% -10% 50% -30%; }
@@ -854,7 +853,6 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
   .machine-visual { width: min(100%, 25rem); }
   .review-rating { text-align: left; }
   .contact-list div { grid-template-columns: 5.55rem minmax(0, 1fr); }
-  .contact-form .form-submit { font-size: .91rem; }
   .footer-inner { grid-template-columns: 1fr; justify-items: center; gap: 1rem; }
   .footer-details { justify-content: center; }
   .agency-credit { justify-self: center; padding-top: .85rem; border-top: 1px solid #9befff36; }
