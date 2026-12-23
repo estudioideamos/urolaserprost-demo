@@ -10,21 +10,24 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Cirugía láser de próstata HoLEP | Uro Laser Prost">
   <meta property="og:description" content="Conocé cómo funciona HoLEP, cuándo se indica y dónde consultar en Buenos Aires.">
-  <meta property="og:image" content="https://estudioideamos.github.io/urolaserprost-demo/assets/consulta-marcelo.webp">
+  <meta property="og:image" content="https://estudioideamos.github.io/urolaserprost-demo/assets/consulta-editorial.webp">
   <meta property="og:image:width" content="1536">
   <meta property="og:image:height" content="1024">
-  <meta property="og:image:alt" content="Médico y paciente en un consultorio">
+  <meta property="og:image:alt" content="Escena de una consulta médica">
   <meta property="og:site_name" content="Uro Laser Prost">
   <meta property="og:locale" content="es_AR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#071b31">
   <title>Cirugía láser de próstata HoLEP en Buenos Aires | Uro Laser Prost</title>
   <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
-  <link rel="preload" as="image" type="image/avif"
-        imagesrcset="assets/consulta-480.avif 480w, assets/consulta-800.avif 800w, assets/consulta-1120.avif 1120w, assets/consulta-1536.avif 1536w"
-        imagesizes="(max-width: 48rem) 100vw, (max-aspect-ratio: 5/3) 68vw, 60vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(width <= 48rem)"
+        imagesrcset="assets/consulta-editorial-mobile-480.avif 480w, assets/consulta-editorial-mobile-800.avif 800w"
+        imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(width > 48rem)"
+        imagesrcset="assets/consulta-editorial-800.avif 800w, assets/consulta-editorial-1120.avif 1120w, assets/consulta-editorial-1536.avif 1536w"
+        imagesizes="(max-aspect-ratio: 5/3) 68vw, 60vw" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/roboto.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=30">
+  <link rel="stylesheet" href="styles.css?v=31">
   <script src="main.js?v=10" defer></script>
   <script type="application/ld+json">
   {
@@ -103,11 +106,13 @@
         <div class="hero-media">
           <span class="hero-loader" aria-hidden="true"></span>
           <picture>
+            <source type="image/avif" media="(width <= 48rem)"
+                    srcset="assets/consulta-editorial-mobile-480.avif 480w, assets/consulta-editorial-mobile-800.avif 800w" sizes="100vw">
             <source type="image/avif"
-                    srcset="assets/consulta-480.avif 480w, assets/consulta-800.avif 800w, assets/consulta-1120.avif 1120w, assets/consulta-1536.avif 1536w"
-                    sizes="(max-width: 48rem) 100vw, (max-aspect-ratio: 5/3) 68vw, 60vw">
-            <source media="(max-width: 48rem)" srcset="assets/consulta-marcelo-mobile.webp">
-            <img class="hero-photo" src="assets/consulta-marcelo.webp" width="1536" height="1024" alt="Médico y paciente conversan en el consultorio" fetchpriority="high">
+                    srcset="assets/consulta-editorial-800.avif 800w, assets/consulta-editorial-1120.avif 1120w, assets/consulta-editorial-1536.avif 1536w"
+                    sizes="(max-aspect-ratio: 5/3) 68vw, 60vw">
+            <source media="(width <= 48rem)" srcset="assets/consulta-editorial-mobile.webp">
+            <img class="hero-photo" src="assets/consulta-editorial.webp" width="1536" height="1024" alt="" fetchpriority="high">
           </picture>
         </div>
       </div>
@@ -156,7 +161,10 @@
           <p class="eyebrow">Formación y trayectoria</p>
           <h2 id="equipo-titulo">Experiencia en <em>cirugía láser</em></h2>
           <div class="experience-visual" aria-hidden="true">
-            <img class="experience-photo" src="assets/quirofano.webp" alt="" width="1400" height="788" loading="lazy" decoding="async">
+            <img class="experience-photo" src="assets/quirofano-editorial.webp"
+                 srcset="assets/quirofano-editorial-640.webp 640w, assets/quirofano-editorial.webp 1200w"
+                 sizes="(width <= 48rem) calc(100vw - 2.4rem), min(46vw, 39rem)"
+                 alt="" width="1200" height="675" loading="lazy" decoding="async">
           </div>
         </div>
         <div class="experience-copy">
