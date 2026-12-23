@@ -315,24 +315,23 @@ h1 em, h2 em { color: var(--teal); font-style: normal; }
   pointer-events: none;
 }
 .technique {
-  overflow: hidden;
-  background: var(--paper);
-}
-.technique-grid, .benefits-grid, .contact-grid, .experience-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: var(--section-grid-gap); }
-.technique-grid {
   --laser-stage:
     repeating-radial-gradient(ellipse at 82% 82%, transparent 0 3.15rem, #9fe9fa25 3.15rem calc(3.15rem + 1px)),
     radial-gradient(ellipse at 85% 50%, #1886ad, #0a3e60 40%, #071a2d 77%);
-  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  overflow: hidden;
+  background: var(--paper);
 }
-.technique-grid::before {
+.technique::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
   clip-path: ellipse(64% 118% at 112% 100%);
   background: var(--laser-stage);
+  pointer-events: none;
 }
+.technique-grid, .benefits-grid, .contact-grid, .experience-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: var(--section-grid-gap); }
+.technique-grid { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
 .technique .eyebrow { display: flex; align-items: center; gap: .85rem; }
 .technique .eyebrow::before {
   content: "";
@@ -803,7 +802,8 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy { animation: hero-arrive .48s cubic-bezier(.2, .65, .25, 1) both; }
   .hero-media.is-loading .hero-loader::after { animation: loader-orbit 1.2s linear infinite; }
-  .section .enter-view { animation: arrive .68s cubic-bezier(.2, .65, .25, 1) both; }
+  .section > .shell.enter-view:not(.technique-grid),
+  .technique-grid.enter-view .technique-copy { animation: arrive .68s cubic-bezier(.2, .65, .25, 1) both; }
   .machine.enter-view .machine-contour { animation: laser-trace 1.45s .18s ease-in-out both; }
   details[open] > p { animation: photo-in .23s ease-out both; }
   @keyframes arrive {
@@ -976,7 +976,7 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
   .summary li { padding: .85rem 0; }
   .summary li + li { padding-inline-start: 0; border-inline-start: 0; border-top: 1px solid #a1c7d6; }
   .summary p { margin-top: .3rem; }
-  .technique-grid::before { content: none; }
+  .technique::before { content: none; }
   .machine::before {
     content: "";
     position: absolute;
