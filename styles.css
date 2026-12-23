@@ -26,9 +26,10 @@
   --mist: #eaf0f3;
   --paper: #f7f9fa;
   --line: #cdd9e1;
-  --section-space: clamp(2.65rem, 4.6vw, 4.35rem);
+  --section-space: clamp(3.05rem, 5.45vw, 5rem);
   --section-curve: clamp(1.1rem, 2.8vw, 2.75rem);
-  --section-grid-gap: clamp(2.25rem, 5.4vw, 5.5rem);
+  --section-grid-gap: clamp(2.5rem, 6.15vw, 6rem);
+  --section-copy-gap: clamp(1.1rem, 1.7vw, 1.55rem);
   --section-title-size: clamp(2rem, 3.2vw, 3.35rem);
   --benefits-surface: #18344b;
   --reviews-surface: #203d54;
@@ -282,6 +283,8 @@ h1 em, h2 em { color: var(--teal); font-style: normal; }
 .summary strong em { color: var(--teal); font-style: normal; }
 .summary p { margin: .48rem 0 0; color: var(--muted); font-size: .96rem; line-height: 1.4; }
 :where(.section, .reviews) { padding-block: var(--section-space); }
+:is(.section, .reviews) .eyebrow { margin-block-end: var(--section-copy-gap); }
+:is(.section, .reviews) h2 { margin-block-end: var(--section-copy-gap); }
 :is(.section, .reviews):not(.contact) { padding-block-end: calc(var(--section-space) - var(--section-curve) / 2); }
 :is(.section, .reviews):not(.technique) { padding-block-start: calc(var(--section-space) + var(--section-curve) / 2); }
 :is(.technique, .experience, .benefits, .indications, .faq, .reviews, .contact) { position: relative; isolation: isolate; }
@@ -301,7 +304,7 @@ h1 em, h2 em { color: var(--teal); font-style: normal; }
 }
 .technique-grid, .benefits-grid, .contact-grid, .experience-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: var(--section-grid-gap); }
 .technique-copy > p:not(.eyebrow), .indications .lead { color: var(--muted); }
-.source-links { gap: .75rem 1.6rem; }
+.source-links { gap: .85rem 1.6rem; }
 .machine { position: relative; isolation: isolate; margin: 0; }
 .machine::before {
   content: "";
@@ -345,7 +348,7 @@ h1 em, h2 em { color: var(--teal); font-style: normal; }
 .experience-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .experience-grid { align-items: start; }
 .experience h2 { max-width: 14ch; }
-.experience-copy p { margin-top: 0; color: #d1e7f0; }
+.experience-copy p { margin: 0 0 var(--section-copy-gap); color: #d1e7f0; }
 .experience-copy p:last-child { margin-bottom: 0; }
 .experience-copy .lead { color: white; }
 .benefits { --section-edge: var(--paper); --edge-origin: 76%; background: var(--benefits-surface); color: white; }
@@ -384,11 +387,11 @@ details p { margin: 0 2.5rem 1.1rem 0; color: #d7e9f3; }
 .indications-heading h2 { text-wrap: initial; }
 .indications-heading h2 em { display: block; }
 .indications-heading .lead { max-width: 27rem; margin-bottom: 0; }
-.indication-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.indication-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 1.45vw, 1.25rem); }
 .indication-grid article {
   position: relative;
   isolation: isolate;
-  padding: clamp(1.04rem, 2.2vw, 1.65rem);
+  padding: clamp(1.2rem, 2.3vw, 1.85rem);
   border: 1px solid #a9cdd9;
   border-radius: .65rem;
   background: #fff;
@@ -457,7 +460,7 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
   background: #f0f5f8;
   color: var(--ink);
 }
-.faq-list { display: grid; gap: .7rem; }
+.faq-list { display: grid; gap: clamp(.85rem, 1.2vw, 1.05rem); }
 .faq details {
   --question-inset: clamp(1rem, 2.4vw, 1.55rem);
   overflow: hidden;
@@ -505,10 +508,10 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
 }
 .faq details p a { color: var(--teal); }
 .reviews { --section-edge: #fff; --edge-origin: 78%; background: var(--reviews-surface); color: white; }
-.reviews-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1.1rem 2rem; margin-bottom: 1.65rem; }
+.reviews-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1.35rem 2rem; margin-bottom: clamp(1.75rem, 2.75vw, 2.45rem); }
 .reviews-heading p:not(.eyebrow) { margin-block: 0; }
 .review-rating { text-align: right; }
-.reviews h2 { margin-bottom: .75rem; }
+.reviews-heading h2 { margin-block-end: 1rem; }
 .review-rating .rating { margin: 0 0 .5rem; color: #e0eef5; }
 .rating strong { font-family: var(--display); font-weight: 750; font-size: clamp(2.35rem, 3.4vw, 3.15rem); line-height: 1; }
 .stars { color: #f6ca76; letter-spacing: .13em; margin-left: .65rem; }
@@ -566,12 +569,12 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
 .contact::before { content: ""; position: absolute; z-index: -1; inset: 0; background: repeating-radial-gradient(ellipse at 4% 115%, #52809821 0 1px, transparent 1px 1.25rem); mask-image: linear-gradient(45deg, #000, transparent 53%); pointer-events: none; }
 .contact-grid { align-items: start; }
 .contact .lead { color: var(--muted); max-width: 26rem; }
-.contact-list { margin: 1.8rem 0 0; display: grid; gap: .7rem; }
-.contact-list div { display: grid; grid-template-columns: 6.2rem 1fr; gap: .6rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+.contact-list { margin: 2rem 0 0; display: grid; gap: .8rem; }
+.contact-list div { display: grid; grid-template-columns: 6.2rem 1fr; gap: .6rem; padding-top: .8rem; border-top: 1px solid var(--line); }
 .contact-list dt { color: var(--teal); font-weight: 750; }
 .contact-list dd { margin: 0; overflow-wrap: anywhere; }
 .contact-form {
-  --field-gap: .85rem;
+  --field-gap: 1rem;
   padding: clamp(1rem, 2.55vw, 2.2rem);
   border: 1px solid #a4dae9;
   border-radius: clamp(1rem, 2vw, 1.5rem);
@@ -752,7 +755,7 @@ h3 { font-size: 1.13rem; line-height: 1.35; margin: 0 0 .75rem; }
   .agency-credit { margin-inline-end: clamp(1.8rem, 4vw, 3.35rem); }
 }
 @media (max-width: 48rem) {
-  :root { --header-height: 3.9rem; --section-grid-gap: clamp(1.6rem, 5vw, 2.25rem); }
+  :root { --header-height: 3.9rem; --section-grid-gap: clamp(1.85rem, 5.25vw, 2.5rem); }
   html { scroll-padding-block-end: 4.6rem; }
   html:has(.menu-toggle[aria-expanded="true"]) { overflow: hidden; }
   .hero { --hero-image-height: clamp(12rem, 45svh, 23rem); }
