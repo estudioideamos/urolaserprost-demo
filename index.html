@@ -27,8 +27,8 @@
         imagesrcset="assets/costanera-800.avif 800w, assets/costanera-1120.avif 1120w, assets/costanera-1536.avif 1536w"
         imagesizes="63vw" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/roboto.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=36">
-  <script src="main.js?v=10" defer></script>
+  <link rel="stylesheet" href="styles.css?v=37">
+  <script src="main.js?v=11" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -178,12 +178,15 @@
           <p class="eyebrow">Formación y trayectoria</p>
           <h2 id="equipo-titulo">Experiencia en <em>cirugía láser</em></h2>
         </div>
-        <div class="experience-visual" aria-hidden="true">
-          <img class="experience-photo" src="assets/quirofano-editorial.webp"
+        <figure class="experience-visual">
+          <img class="experience-room" src="assets/quirofano-editorial.webp"
                srcset="assets/quirofano-editorial-640.webp 640w, assets/quirofano-editorial.webp 1200w"
-               sizes="(width <= 48rem) calc(100vw - 2.4rem), min(52vw, 43rem)"
+               sizes="(width <= 48rem) 52vw, min(37vw, 27rem)"
                alt="" width="1200" height="675" loading="lazy" decoding="async">
-        </div>
+          <img class="experience-portrait" src="assets/dr-marcelo-malventano.webp"
+               alt="El Dr. Marcelo Malventano en su consultorio" width="453" height="609" loading="lazy" decoding="async">
+          <figcaption><strong>Dr. Marcelo Malventano</strong><span>Urólogo</span></figcaption>
+        </figure>
         <div class="experience-copy">
           <p class="lead">Nuestra experiencia en HoLEP nos permite adaptar la técnica a la anatomía y la situación clínica de cada paciente.</p>
           <div class="experience-details">
@@ -248,28 +251,28 @@
                sizes="(width <= 48rem) calc(100vw - 2.4rem), 41vw"
                alt="" width="800" height="533" loading="lazy" decoding="async">
         </div>
-        <div class="benefit-list">
-          <details open>
-            <summary>Cirugía mínimamente invasiva</summary>
+        <ul class="benefit-list" role="list">
+          <li>
+            <h3>Cirugía mínimamente invasiva</h3>
             <p>La intervención se realiza por vía endoscópica, sin cortes externos.</p>
-          </details>
-          <details>
-            <summary>Menor sangrado</summary>
+          </li>
+          <li>
+            <h3>Menor sangrado</h3>
             <p>El láser ayuda a sellar los vasos sanguíneos durante la cirugía. Si tomás anticoagulantes, el equipo evalúa cómo manejarlos en tu caso.</p>
-          </details>
-          <details>
-            <summary>Distintos tamaños de próstata</summary>
+          </li>
+          <li>
+            <h3>Distintos tamaños de próstata</h3>
             <p>HoLEP puede usarse en próstatas de distintos volúmenes, incluidas las de gran tamaño.</p>
-          </details>
-          <details>
-            <summary>Dos problemas, una intervención</summary>
+          </li>
+          <li>
+            <h3>Dos problemas, una intervención</h3>
             <p>Si también hay cálculos en la vejiga, el equipo puede considerar tratarlos durante la misma cirugía.</p>
-          </details>
-          <details>
-            <summary>Internación breve y alivio duradero</summary>
+          </li>
+          <li>
+            <h3>Internación breve y alivio duradero</h3>
             <p>En algunos casos, el alta puede darse en unas 24 horas. Los tiempos de recuperación dependen de tu evolución y de la evaluación médica.</p>
-          </details>
-        </div>
+          </li>
+        </ul>
       </div>
     </section>
 

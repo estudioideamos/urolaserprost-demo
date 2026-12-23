@@ -235,8 +235,14 @@ reviewObserver.observe(reviews);
 
 const form = document.querySelector('#contact-form');
 const status = document.querySelector('#contact-status');
+const floatingWhatsApp = document.querySelector('.whatsapp-float');
 
 form.hidden = false;
+const formActionObserver = new IntersectionObserver(([entry]) => {
+  floatingWhatsApp.classList.toggle('is-secondary', entry.intersectionRatio >= .75);
+}, { threshold: .75 });
+formActionObserver.observe(form.querySelector('.form-submit'));
+
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const fields = new FormData(form);
