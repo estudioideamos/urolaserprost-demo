@@ -51,7 +51,8 @@ const sitemap = [
 ].join('\n');
 
 const assets = new Set(`${html}\n${css}`.match(/assets\/[a-z0-9-]+\.[a-z0-9]+/gi) ?? []);
-assets.add('assets/open-sans-OFL.txt');
+assets.add('assets/roboto-OFL.txt');
+assets.add('assets/poppins-OFL.txt');
 
 await mkdir(new URL('assets/', output), { recursive: true });
 await Promise.all([
