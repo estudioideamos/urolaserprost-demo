@@ -27,7 +27,7 @@
         imagesrcset="assets/costanera-800.avif 800w, assets/costanera-1120.avif 1120w, assets/costanera-1536.avif 1536w"
         imagesizes="63vw" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/roboto.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=35">
+  <link rel="stylesheet" href="styles.css?v=36">
   <script src="main.js?v=10" defer></script>
   <script type="application/ld+json">
   {
@@ -83,8 +83,8 @@
         <span class="mobile-nav-art" aria-hidden="true"><img src="assets/iso.webp" width="228" height="228" alt="" loading="lazy" decoding="async"></span>
         <ul class="nav-links">
           <li><a href="#tecnica">La técnica</a></li>
-          <li><a href="#equipo">El equipo</a></li>
           <li><a href="#indicaciones">Indicaciones</a></li>
+          <li><a href="#equipo">El equipo</a></li>
           <li><a href="#beneficios">Beneficios</a></li>
         </ul>
         <a href="#contacto" class="nav-contact">Contacto</a>
@@ -156,6 +156,22 @@
       </div>
     </section>
 
+    <section class="section indications" id="indicaciones" aria-labelledby="indicaciones-titulo" tabindex="-1">
+      <div class="shell indications-layout">
+        <div class="indications-heading">
+          <p class="eyebrow">Indicaciones</p>
+          <h2 id="indicaciones-titulo">¿Cuándo se considera <em>la cirugía?</em></h2>
+          <p class="lead">En consulta, el equipo evalúa tus síntomas, el tamaño de la próstata y la respuesta a los tratamientos previos.</p>
+        </div>
+        <div class="indication-grid">
+          <article><h3>Próstata de gran tamaño</h3><p>El volumen de la próstata se tiene en cuenta al elegir el procedimiento.</p></article>
+          <article><h3>Medicación insuficiente</h3><p>Cuando los síntomas persisten a pesar del tratamiento farmacológico.</p></article>
+          <article><h3>Retención urinaria</h3><p>Si hubo dificultad para vaciar la vejiga, incluso cuando se necesitó una sonda.</p></article>
+          <article><h3>Cálculos o sangre en orina</h3><p>Si aparecen cálculos vesicales o sangrado, el equipo evalúa su causa y las opciones de tratamiento.</p></article>
+        </div>
+      </div>
+    </section>
+
     <section class="section experience" id="equipo" aria-labelledby="equipo-titulo" tabindex="-1">
       <div class="shell experience-grid">
         <div class="experience-intro">
@@ -184,18 +200,38 @@
       </div>
     </section>
 
-    <section class="section indications" id="indicaciones" aria-labelledby="indicaciones-titulo" tabindex="-1">
-      <div class="shell indications-layout">
-        <div class="indications-heading">
-          <p class="eyebrow">Indicaciones</p>
-          <h2 id="indicaciones-titulo">¿Cuándo se considera <em>la cirugía?</em></h2>
-          <p class="lead">En consulta, el equipo evalúa tus síntomas, el tamaño de la próstata y la respuesta a los tratamientos previos.</p>
+    <section class="section faq" id="preguntas" aria-labelledby="preguntas-titulo">
+      <div class="shell faq-layout">
+        <div class="faq-intro">
+          <p class="eyebrow">Sobre la cirugía</p>
+          <h2 id="preguntas-titulo">Preguntas <em>frecuentes</em></h2>
+          <a class="button faq-contact" href="#contacto">Consultá con el equipo</a>
         </div>
-        <div class="indication-grid">
-          <article><h3>Próstata de gran tamaño</h3><p>El volumen de la próstata se tiene en cuenta al elegir el procedimiento.</p></article>
-          <article><h3>Medicación insuficiente</h3><p>Cuando los síntomas persisten a pesar del tratamiento farmacológico.</p></article>
-          <article><h3>Retención urinaria</h3><p>Si hubo dificultad para vaciar la vejiga, incluso cuando se necesitó una sonda.</p></article>
-          <article><h3>Cálculos o sangre en orina</h3><p>Si aparecen cálculos vesicales o sangrado, el equipo evalúa su causa y las opciones de tratamiento.</p></article>
+        <div class="faq-list">
+          <details>
+            <summary>¿Qué es HoLEP?<span class="faq-toggle" aria-hidden="true"></span></summary>
+            <p>Es una cirugía que usa un láser de holmio para retirar tejido prostático que obstruye el paso de la orina en casos de hiperplasia prostática benigna.</p>
+          </details>
+          <details>
+            <summary>¿La cirugía deja una cicatriz externa?<span class="faq-toggle" aria-hidden="true"></span></summary>
+            <p>El equipo accede por la uretra con un instrumento endoscópico. El procedimiento se realiza sin incisiones en la piel.</p>
+          </details>
+          <details>
+            <summary>¿Cómo se decide si esta técnica es para mí?<span class="faq-toggle" aria-hidden="true"></span></summary>
+            <p>En la consulta se evalúan tus síntomas urinarios, cuánto afectan tu vida diaria, los tratamientos que ya probaste y los resultados de tus estudios. Con esa información, el urólogo te explica si HoLEP es una opción para tu caso.</p>
+          </details>
+          <details>
+            <summary>¿Qué estudios llevo a la consulta?<span class="faq-toggle" aria-hidden="true"></span></summary>
+            <p>Si ya tenés análisis de sangre u orina, ecografías o informes urológicos previos, llevalos junto con la lista de medicamentos que tomás. En la consulta se define si hace falta completar la evaluación con otros estudios.</p>
+          </details>
+          <details>
+            <summary>¿Qué se conversa sobre la recuperación?<span class="faq-toggle" aria-hidden="true"></span></summary>
+            <p>Si se indica la cirugía, podés preguntar cómo se planifica el alta, qué cuidados vas a necesitar en casa y cuándo podrías retomar tus actividades. Los tiempos se conversan según tu caso.</p>
+          </details>
+          <details>
+            <summary>¿Dónde puedo consultar en Buenos Aires?<span class="faq-toggle" aria-hidden="true"></span></summary>
+            <p>Uro Laser Prost atiende en Villa Luro, Almagro, Flores y Centro/Obelisco, en CABA, y en Castelar, en Zona Oeste. Podés <a href="#contacto">coordinar un turno con el equipo</a>.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -232,42 +268,6 @@
           <details>
             <summary>Internación breve y alivio duradero</summary>
             <p>En algunos casos, el alta puede darse en unas 24 horas. Los tiempos de recuperación dependen de tu evolución y de la evaluación médica.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section faq" id="preguntas" aria-labelledby="preguntas-titulo">
-      <div class="shell faq-layout">
-        <div class="faq-intro">
-          <p class="eyebrow">Sobre la cirugía</p>
-          <h2 id="preguntas-titulo">Preguntas <em>frecuentes</em></h2>
-          <a class="button faq-contact" href="#contacto">Consultá con el equipo</a>
-        </div>
-        <div class="faq-list">
-          <details>
-            <summary>¿Qué es HoLEP?<span class="faq-toggle" aria-hidden="true"></span></summary>
-            <p>Es una cirugía que usa un láser de holmio para retirar tejido prostático que obstruye el paso de la orina en casos de hiperplasia prostática benigna.</p>
-          </details>
-          <details>
-            <summary>¿La cirugía deja una cicatriz externa?<span class="faq-toggle" aria-hidden="true"></span></summary>
-            <p>El equipo accede por la uretra con un instrumento endoscópico. El procedimiento se realiza sin incisiones en la piel.</p>
-          </details>
-          <details>
-            <summary>¿Cómo se decide si esta técnica es para mí?<span class="faq-toggle" aria-hidden="true"></span></summary>
-            <p>En la consulta se evalúan tus síntomas urinarios, cuánto afectan tu vida diaria, los tratamientos que ya probaste y los resultados de tus estudios. Con esa información, el urólogo te explica si HoLEP es una opción para tu caso.</p>
-          </details>
-          <details>
-            <summary>¿Qué estudios llevo a la consulta?<span class="faq-toggle" aria-hidden="true"></span></summary>
-            <p>Si ya tenés análisis de sangre u orina, ecografías o informes urológicos previos, llevalos junto con la lista de medicamentos que tomás. En la consulta se define si hace falta completar la evaluación con otros estudios.</p>
-          </details>
-          <details>
-            <summary>¿Qué se conversa sobre la recuperación?<span class="faq-toggle" aria-hidden="true"></span></summary>
-            <p>Si se indica la cirugía, podés preguntar cómo se planifica el alta, qué cuidados vas a necesitar en casa y cuándo podrías retomar tus actividades. Los tiempos se conversan según tu caso.</p>
-          </details>
-          <details>
-            <summary>¿Dónde puedo consultar en Buenos Aires?<span class="faq-toggle" aria-hidden="true"></span></summary>
-            <p>Uro Laser Prost atiende en Villa Luro, Almagro, Flores y Centro/Obelisco, en CABA, y en Castelar, en Zona Oeste. Podés <a href="#contacto">coordinar un turno con el equipo</a>.</p>
           </details>
         </div>
       </div>
