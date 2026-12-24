@@ -16,6 +16,8 @@ let currentZoom;
 function updateCurrentLink() {
   scrollFrame = 0;
   const scrollTop = Math.max(0, window.scrollY);
+  const compactHeader = header.classList.contains('is-compact');
+  header.classList.toggle('is-compact', scrollTop > (compactHeader ? 24 : 56));
   const scrollLength = document.scrollingElement.scrollHeight - window.innerHeight;
   const progress = scrollLength > 0 ? Math.min(1, scrollTop / scrollLength) : 0;
   const zoomProgress = motionPreference.matches ? Math.min(1, scrollTop / Math.min(420, hero.offsetHeight * .75)) : 0;
@@ -82,7 +84,9 @@ window.addEventListener('scroll', scheduleCurrentLink, { passive: true });
 window.addEventListener('resize', scheduleCurrentLink);
 window.addEventListener('load', scheduleCurrentLink);
 motionPreference.addEventListener('change', scheduleCurrentLink);
-new ResizeObserver(scheduleCurrentLink).observe(document.body);
+const layoutObserver = new ResizeObserver(scheduleCurrentLink);
+layoutObserver.observe(document.body);
+layoutObserver.observe(header);
 scheduleCurrentLink();
 
 const sectionObserver = new IntersectionObserver((entries) => {
