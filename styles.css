@@ -1075,7 +1075,7 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
   .hero-media::before { inset: 12% -26% 12% -12%; opacity: .55; transform: rotate(-12deg); }
   .hero-media picture { border-radius: 0; mask-image: linear-gradient(#000 41%, #000c 60%, #0005 79%, transparent 100%); }
   .hero-media picture::after { background: linear-gradient(0deg, #071a2bd9, transparent 57%); }
-  .hero-photo { object-position: center 17%; }
+  .hero-photo { object-position: 59% 38%; }
   h1 { line-height: 1.1; margin-bottom: .8rem; }
   h2 { line-height: 1.3; }
   .eyebrow { line-height: 1.9; }
