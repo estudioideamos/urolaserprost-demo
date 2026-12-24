@@ -657,8 +657,47 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
 .reviews {
   --section-edge: var(--benefits-surface);
   --edge-origin: 78%;
+  overflow: clip;
   background: radial-gradient(ellipse at 94% 0, #d5ebf0, transparent 64%), var(--reviews-surface);
   color: var(--ink);
+}
+.reviews-scene {
+  position: relative;
+  isolation: isolate;
+  height: clamp(12rem, 35vw, 18rem);
+  margin-block-end: clamp(1.15rem, 2.35vw, 2rem);
+  overflow: hidden;
+  border-radius: .25rem clamp(1.45rem, 5vw, 3rem) .25rem .25rem;
+  background: #284751;
+  pointer-events: none;
+}
+.reviews-scene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 16%;
+}
+.reviews-scene-portrait { display: none; }
+@media (min-width: 72rem) {
+  .reviews > .shell {
+    padding-inline-end: calc(min(29vw, 35rem) - max(3.5rem, (100vw - 79rem) / 2) + 1.35rem);
+  }
+  .reviews-scene {
+    position: absolute;
+    z-index: -1;
+    inset: clamp(2.1rem, 5vw, 5rem) 0 0 auto;
+    width: min(29vw, 35rem);
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .reviews-scene img { object-position: 60% 33%; }
+  .reviews-scene-photo { clip-path: ellipse(98% 80% at 110% 84%); }
+  .reviews-scene-portrait { display: block; }
+  .reviews + .contact::after { content: none; }
 }
 .reviews-heading {
   display: flex;
