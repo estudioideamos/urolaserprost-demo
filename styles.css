@@ -648,37 +648,49 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
 .reviews {
   --section-edge: var(--benefits-surface);
   --edge-origin: 78%;
-  background: var(--reviews-surface);
+  background: radial-gradient(ellipse at 94% 0, #d5ebf0, transparent 64%), var(--reviews-surface);
   color: var(--ink);
 }
 .reviews-heading {
   display: flex;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1.35rem 2rem;
-  margin-bottom: clamp(1.75rem, 2.75vw, 2.45rem);
-  padding-block-end: clamp(1.1rem, 2.4vw, 2.1rem);
-  border-block-end: 1px solid var(--editorial-rule);
+  margin-bottom: clamp(1.65rem, 3.2vw, 2.8rem);
 }
 .reviews-heading p:not(.eyebrow) { margin-block: 0; }
-.review-rating { text-align: left; }
+.review-rating {
+  padding: clamp(.85rem, 1.5vw, 1.3rem) clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid #46798e;
+  border-radius: .3rem 1.8rem .3rem .3rem;
+  background: radial-gradient(ellipse at 100% 0, #1e566c, transparent 71%), var(--navy);
+  color: #effbfe;
+}
 .reviews-heading h2 { margin-block-end: 1rem; }
-.review-rating .rating { margin: 0 0 .5rem; color: var(--muted); }
-.rating strong { font-family: var(--display); font-weight: 750; font-size: clamp(2.35rem, 3.4vw, 3.15rem); line-height: 1; }
-.stars { color: #a65e00; letter-spacing: .13em; margin-left: .65rem; }
+.rating { display: flex; align-items: center; gap: clamp(.75rem, 1.45vw, 1.2rem); }
+.rating strong { font-weight: 750; font-size: clamp(2.85rem, 4.65vw, 4.35rem); line-height: 1; letter-spacing: -.07em; }
+.rating-detail { display: grid; font-size: .88rem; line-height: 1.5; color: #d6ecf3; }
+.stars { color: #ffce75; letter-spacing: .12em; margin-inline-start: .28rem; white-space: nowrap; }
+.review-rating .text-link {
+  display: inline-block;
+  margin-block-start: .62rem;
+  padding-block: .12rem;
+  color: var(--cyan);
+  font-size: .9rem;
+}
 .review-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.75rem, 1.7vw, 1.35rem); margin: 0; padding: 0; list-style: none; touch-action: pan-y pinch-zoom; }
 .review-card {
   display: flex;
   flex-direction: column;
   align-items: start;
-  min-height: 13.35rem;
+  min-height: 12.5rem;
   padding: clamp(1rem, 2.1vw, 1.55rem);
-  border: 1px solid #dadce0;
-  border-radius: .55rem;
+  border: 1px solid #c7dce4;
+  border-radius: .25rem clamp(.95rem, 2.2vw, 1.75rem) .25rem .25rem;
   background: white;
   color: #202124;
-  box-shadow: 0 .35rem 1.45rem #25344b0a;
+  box-shadow: 0 .6rem 1.6rem #25344b0b;
   font-family: var(--display);
 }
 .review-list.is-paginated .review-card {
@@ -690,16 +702,31 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
   visibility: hidden;
   pointer-events: none;
 }
-.review-stars { color: #a65e00; font-size: .98rem; letter-spacing: .1em; }
-.review-card blockquote { margin: .55rem 0 0; color: #263640; font-size: var(--body-size); line-height: 1.65; }
+.review-stars {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  width: 100%;
+  color: #a65e00;
+  font-size: .98rem;
+  letter-spacing: .1em;
+}
+.review-stars::after { content: ""; flex: 1; height: 1px; background: #dbe7eb; }
+.review-card blockquote {
+  margin: .65rem 0 1.2rem;
+  color: var(--ink);
+  font-size: clamp(1rem, 1.35vw, 1.16rem);
+  line-height: 1.58;
+}
 .review-author {
   display: grid;
-  order: -1;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: .62rem;
   width: 100%;
-  margin-bottom: .75rem;
+  margin-top: auto;
+  padding-top: .85rem;
+  border-top: 1px solid #dbe7eb;
 }
 .review-avatar { display: grid; place-items: center; width: 2.35rem; aspect-ratio: 1; border-radius: 50%; background: #e8f0fe; color: #185abc; font-size: .79rem; font-weight: 700; }
 .review-author p { display: contents; }
@@ -707,9 +734,30 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
 .review-author a { justify-self: end; color: #185abc; font-size: .85rem; white-space: nowrap; }
 .review-list[data-direction] .review-card:not([hidden]) { animation: review-slide .32s cubic-bezier(.22, .65, .3, 1) both; }
 .review-list[data-direction="previous"] { --review-slide: -1rem; }
-.review-controls { display: flex; align-items: center; justify-content: end; gap: .65rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.review-controls { display: flex; align-items: center; justify-content: center; gap: clamp(.35rem, 1.1vw, .9rem); margin-top: clamp(1.1rem, 2.5vw, 1.9rem); }
 .review-position { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 5.15rem; text-align: center; font-size: .875rem; }
-.review-controls button { min-height: 2.75rem; padding: .44rem .8rem; border: 1px solid var(--editorial-rule); border-radius: .3rem; background: #fff; color: var(--ink); font-size: .87rem; font-weight: 700; }
+.review-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding: .44rem .75rem;
+  border: 1px solid #86aebf;
+  border-radius: .3rem .85rem .3rem .3rem;
+  background: #fff;
+  color: var(--ink);
+  font-size: .87rem;
+  font-weight: 700;
+}
+.review-controls button::after {
+  content: "";
+  width: .38rem;
+  aspect-ratio: 1;
+  border-block-start: 1px solid var(--teal);
+  border-inline-end: 1px solid var(--teal);
+  transform: rotate(45deg);
+}
+.review-controls button:first-child::after { order: -1; transform: rotate(-135deg); }
 .review-controls button:hover { background: #d9eaf1; }
 .contact {
   --section-edge: var(--reviews-surface);
@@ -1065,7 +1113,7 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
   .machine-visual { width: min(100%, 25rem); }
   .machine-light, .machine-contour { transform: translateX(-5%); }
   .machine figcaption { margin-inline-start: 0; }
-  .review-controls { justify-content: center; }
+  .review-rating { width: 100%; max-width: 23rem; }
   .contact-list div { grid-template-columns: 5.55rem minmax(0, 1fr); }
   .whatsapp-float.is-secondary:not(:focus-visible) { opacity: .34; transform: scale(.88); box-shadow: none; pointer-events: none; }
   .footer-inner { grid-template-columns: 1fr; justify-items: center; gap: 1rem; }
