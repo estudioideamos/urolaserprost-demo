@@ -27,7 +27,7 @@
         imagesrcset="assets/portada-palermo-800.avif 800w, assets/portada-palermo-1120.avif 1120w, assets/portada-palermo-1536.avif 1536w"
         imagesizes="67vw" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/roboto.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=47">
+  <link rel="stylesheet" href="styles.css?v=48">
   <script src="main.js?v=11" defer></script>
   <script type="application/ld+json">
   {
@@ -181,8 +181,10 @@
         </div>
         <figure class="experience-visual">
           <div class="experience-portrait">
-            <img src="assets/malventano-retrato-oficial.webp" alt="El Dr. Marcelo Malventano en su consultorio"
-                 width="520" height="549" loading="lazy" decoding="async">
+            <img src="assets/malventano-retrato-perfil.webp"
+                 srcset="assets/malventano-retrato-oficial.webp 520w, assets/malventano-retrato-perfil.webp 900w"
+                 sizes="(max-width: 48rem) min(180vw, 38rem), 49rem"
+                 alt="El Dr. Marcelo Malventano en su consultorio" width="900" height="951" loading="lazy" decoding="async">
           </div>
           <figcaption><strong>Dr. Marcelo Malventano</strong><span>Urólogo</span></figcaption>
         </figure>
