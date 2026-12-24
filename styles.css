@@ -664,7 +664,7 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
 .reviews-scene {
   position: relative;
   isolation: isolate;
-  height: clamp(12rem, 35vw, 18rem);
+  height: clamp(12rem, 39vw, 21rem);
   margin-block-end: clamp(1.15rem, 2.35vw, 2rem);
   overflow: hidden;
   border-radius: .25rem clamp(1.45rem, 5vw, 3rem) .25rem .25rem;
@@ -677,7 +677,7 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 58% 16%;
+  object-position: 58% 24%;
 }
 .reviews-scene-portrait { display: none; }
 @media (min-width: 72rem) {
