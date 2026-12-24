@@ -392,86 +392,75 @@ h1 em, h2 em { color: var(--teal); font-style: normal; }
   --edge-origin: 78%;
   overflow: hidden;
   color: white;
-  background: radial-gradient(ellipse at 91% 38%, #185169, transparent 59%), var(--navy);
+  background: var(--navy);
 }
 .experience-grid {
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-  grid-template-areas: "intro profile" "details profile";
-  align-items: start;
-  row-gap: clamp(1.55rem, 3.1vw, 2.8rem);
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(1.55rem, 3vw, 2.6rem);
 }
-.experience-intro { grid-area: intro; align-self: end; }
-.experience h2 { max-width: 16ch; }
+.experience h2 { max-width: 18ch; }
 .experience .lead { max-width: 48ch; margin: 0; color: #e1edf3; }
+.experience-byline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .15rem .8rem;
+  width: fit-content;
+  margin: 1.3rem 0 0;
+  padding-inline-start: .85rem;
+  border-inline-start: 2px solid #8fdfec;
+}
+.experience-byline strong { font-size: clamp(1.1rem, 1.55vw, 1.4rem); font-weight: 720; }
+.experience-byline span { color: var(--cyan); font-size: .96rem; }
 .experience-visual {
-  grid-area: profile;
   position: relative;
   isolation: isolate;
-  display: grid;
-  align-self: center;
-  justify-items: center;
-  margin: 0;
-  padding-block-start: clamp(.65rem, 1.7vw, 1.4rem);
-  color: white;
-}
-.experience-visual::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -8% -13% 5% -13%;
-  background:
-    repeating-radial-gradient(ellipse at 58% 63%, transparent 0 2.05rem, #a3e6f22a 2.05rem calc(2.05rem + 1px)),
-    radial-gradient(ellipse at 58% 63%, #64b9d028, transparent 67%);
-  mask-image: radial-gradient(ellipse at 57% 54%, #000 20%, transparent 73%);
-  pointer-events: none;
+  min-width: 0;
+  overflow: hidden;
+  height: clamp(15rem, 67vw, 25rem);
+  background: #162f43;
 }
 .experience-portrait {
-  position: relative;
-  width: min(84%, 21rem);
-  overflow: hidden;
-  aspect-ratio: 1 / 1.05;
-  border-radius: 49% 49% .25rem .25rem / 41% 41% .25rem .25rem;
-  border: 1px solid #a1d7e4;
-  box-shadow: 0 .85rem 2.25rem #04121d66;
-  background: #dcebf0;
+  height: 100%;
 }
 .experience-portrait img {
-  position: absolute;
-  inset: -29% auto auto -60%;
-  width: 232%;
-  max-width: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 15%;
 }
-.experience-visual figcaption {
-  display: grid;
-  gap: .3rem;
-  width: min(84%, 21rem);
-  margin-block-start: 1.05rem;
-  padding-inline-start: .9rem;
-  border-inline-start: 2px solid #8fdfec;
-  line-height: 1.22;
-}
-.experience-visual figcaption strong {
-  font-size: clamp(1.15rem, 1.95vw, 1.7rem);
-  font-weight: 750;
-  letter-spacing: -.035em;
-}
-.experience-visual figcaption span { color: var(--cyan); }
 .experience-details {
-  grid-area: details;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(1.1rem, 2.8vw, 2.2rem);
-  border-block-start: 1px solid #aacbd963;
+  max-width: 43rem;
+  border-block: 1px solid #aacbd963;
 }
 .experience-details > div {
-  padding-block-start: clamp(1rem, 1.7vw, 1.45rem);
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.55fr);
+  gap: .4rem clamp(1rem, 2vw, 1.65rem);
+  padding-block: clamp(.85rem, 1.35vw, 1.25rem);
 }
-.experience-details > div + div {
-  padding-inline-start: clamp(1.1rem, 2.5vw, 1.8rem);
-  border-inline-start: 1px solid #aacbd963;
+.experience-details > div + div { border-block-start: 1px solid #aacbd963; }
+.experience-details h3 { margin: 0; color: var(--cyan); }
+.experience-details p { margin: 0; color: #d1e7f0; }
+@media (width >= 64rem) {
+  .experience-grid { padding-inline-end: clamp(27rem, 43vw, 42rem); }
+  .experience-visual {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    width: 54%;
+    height: auto;
+    mask-image: linear-gradient(90deg, transparent 1%, #0008 27%, #000 58%);
+  }
+  .experience-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #0a2134cc, transparent 39%), linear-gradient(90deg, #0a213468, transparent 61%);
+    pointer-events: none;
+  }
+  .experience-portrait img { object-position: 59% 32%; }
 }
-.experience-details h3 { margin-block-end: .35rem; color: var(--cyan); }
-.experience-details p { max-width: 58ch; margin: 0; color: #d1e7f0; }
 .benefits {
   --section-edge: var(--faq-surface);
   --edge-origin: 76%;
@@ -975,7 +964,8 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy { animation: hero-arrive .48s cubic-bezier(.2, .65, .25, 1) both; }
   .hero-media.is-loading .hero-loader::after { animation: loader-orbit 1.2s linear infinite; }
-  .section > .shell.enter-view:not(.technique-grid),
+  .section > .shell.enter-view:not(.technique-grid, .experience-grid),
+  .experience-grid.enter-view :is(.experience-intro, .experience-details),
   .technique-grid.enter-view .technique-copy { animation: arrive .68s cubic-bezier(.2, .65, .25, 1) both; }
   .machine.enter-view .machine-contour { animation: laser-trace 1.45s .18s ease-in-out both; }
   details[open] > p { animation: photo-in .23s ease-out both; }
@@ -1149,11 +1139,7 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
   .indication-grid { grid-template-columns: 1fr; }
   .indication-grid article:nth-child(even) { border-inline-start: 0; }
   .indication-grid article + article { border-block-start: 1px solid #c7dce4; }
-  .experience-grid { grid-template-areas: "intro" "profile" "details"; row-gap: 1.7rem; }
-  .experience-portrait, .experience-visual figcaption { width: min(82%, 16.25rem); }
-  .experience-visual figcaption strong { font-size: clamp(1.15rem, 4.4vw, 1.65rem); }
-  .experience-details { grid-template-columns: 1fr; gap: 1.3rem; }
-  .experience-details > div + div { padding-inline-start: 0; border-inline-start: 0; border-block-start: 1px solid #aacbd963; }
+  .experience-details > div { grid-template-columns: 1fr; }
   .faq::before {
     inset: 0 0 auto;
     width: 100%;
