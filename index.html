@@ -27,7 +27,7 @@
         imagesrcset="assets/costanera-800.avif 800w, assets/costanera-1120.avif 1120w, assets/costanera-1536.avif 1536w"
         imagesizes="63vw" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/roboto.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=38">
+  <link rel="stylesheet" href="styles.css?v=39">
   <script src="main.js?v=11" defer></script>
   <script type="application/ld+json">
   {
@@ -96,7 +96,7 @@
       <div class="shell hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">Especialistas en urología <span class="hero-location">en Buenos Aires</span></p>
-          <h1 id="titulo" aria-label="Cirugía láser de próstata HoLEP">Cirugía láser<br>de próstata <em>HoLEP</em></h1>
+          <h1 id="titulo">Cirugía láser<br>de próstata <em>HoLEP</em></h1>
           <p class="intro">Cirugía sin incisiones externas para tratar la hiperplasia prostática benigna.</p>
           <div class="actions">
             <a class="button button-primary" href="https://wa.link/imbxip">Agendá tu consulta</a>
@@ -237,15 +237,11 @@
 
     <section class="section benefits" id="beneficios" aria-labelledby="beneficios-titulo" tabindex="-1">
       <div class="shell benefits-grid">
-        <div>
+        <div class="benefit-intro">
           <p class="eyebrow">Ventajas del procedimiento</p>
           <h2 id="beneficios-titulo">¿Qué podés esperar <em>de HoLEP?</em></h2>
           <p class="lead">El objetivo es mejorar el flujo urinario y aliviar los síntomas que afectan tu día a día.</p>
           <a class="button button-primary" href="#contacto">Consultá con el equipo</a>
-          <img class="benefit-photo" src="assets/consulta-editorial-800.avif"
-               srcset="assets/consulta-editorial-mobile-480.avif 480w, assets/consulta-editorial-800.avif 800w, assets/consulta-editorial-1120.avif 1120w"
-               sizes="(width <= 48rem) calc(100vw - 2.4rem), 41vw"
-               alt="" width="800" height="533" loading="lazy" decoding="async">
         </div>
         <ul class="benefit-list" role="list">
           <li>
@@ -270,6 +266,10 @@
           </li>
         </ul>
       </div>
+      <img class="benefit-photo" src="assets/consulta-editorial-800.avif"
+           srcset="assets/consulta-editorial-mobile-480.avif 480w, assets/consulta-editorial-800.avif 800w, assets/consulta-editorial-1120.avif 1120w"
+           sizes="(width <= 48rem) 100vw, 50vw"
+           alt="" width="800" height="533" loading="lazy" decoding="async">
     </section>
 
     <section class="reviews" id="opiniones" aria-labelledby="opiniones-titulo">
