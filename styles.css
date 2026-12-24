@@ -25,6 +25,7 @@
   --muted: #425b70;
   --mist: #eaf0f3;
   --paper: #f6f9fa;
+  --technique-surface: #e5f1f5;
   --line: #cdd9e1;
   --editorial-rule: #779aac;
   --clinical-wash: #e5eff4;
@@ -279,7 +280,7 @@ h1 em, h2 em { color: var(--teal); font-style: normal; }
   position: relative;
   z-index: 1;
   margin-block-start: calc(-1 * var(--summary-overlap));
-  background: linear-gradient(transparent 0 var(--summary-overlap), var(--paper) var(--summary-overlap));
+  background: linear-gradient(transparent 0 var(--summary-overlap), var(--technique-surface) var(--summary-overlap));
 }
 .summary-grid {
   display: grid;
@@ -319,7 +320,7 @@ h1 em, h2 em { color: var(--teal); font-style: normal; }
     repeating-radial-gradient(ellipse at 82% 82%, transparent 0 3.15rem, #9fe9fa25 3.15rem calc(3.15rem + 1px)),
     radial-gradient(ellipse at 85% 50%, #1886ad, #0a3e60 40%, #071a2d 77%);
   overflow: hidden;
-  background: var(--paper);
+  background: var(--technique-surface);
 }
 .technique::before {
   content: "";
