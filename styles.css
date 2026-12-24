@@ -151,34 +151,23 @@ main { scroll-margin-block-start: var(--header-height); }
 .hero-media {
   position: absolute;
   z-index: -1;
-  inset: 0 0 0 33%;
-}
-.hero-media::before {
-  content: "";
-  position: absolute;
-  inset: -25% -9% -18% 3%;
-  z-index: 1;
-  border: 1px solid #91e6f350;
-  border-radius: 47% 0 0 45% / 74% 0 0 37%;
-  box-shadow: -1.1rem 0 0 #55c7dc12;
-  transform: rotate(8deg);
-  pointer-events: none;
+  inset: 0;
 }
 .hero-media picture {
   position: absolute;
   inset: 0;
   display: block;
   overflow: hidden;
-  border-radius: 0;
-  mask-image: linear-gradient(90deg, transparent, #0007 23%, #000e 49%, #000 66%);
 }
 .hero-media picture::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #0a0734a6, transparent 49%), linear-gradient(0deg, #0d0b4fb5, transparent 35%);
+  background:
+    linear-gradient(90deg, #0a0734eb, #0a0734c4 32%, #0a073457 54%, transparent 74%),
+    linear-gradient(0deg, #0a073491, transparent 40%);
 }
-.hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: 65% 36%; transform: scale(var(--hero-zoom, 1)); transform-origin: 66% 34%; }
+.hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: 65% 25%; transform: scale(var(--hero-zoom, 1)); transform-origin: 66% 34%; }
 .hero-loader {
   position: absolute;
   z-index: 1;
@@ -1124,8 +1113,7 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
   }
   .hero-copy { max-width: none; }
   .hero-media { inset: 0 0 auto; height: var(--hero-image-height); }
-  .hero-media::before { inset: 12% -26% 12% -12%; opacity: .55; transform: rotate(-12deg); }
-  .hero-media picture { border-radius: 0; mask-image: linear-gradient(#000 41%, #000c 60%, #0005 79%, transparent 100%); }
+  .hero-media picture { mask-image: linear-gradient(#000 41%, #000c 60%, #0005 79%, transparent 100%); }
   .hero-media picture::after { background: linear-gradient(0deg, #0a0734d9, transparent 57%); }
   .hero-photo { object-position: 59% 38%; }
   h1 { line-height: 1.1; margin-bottom: .8rem; }
