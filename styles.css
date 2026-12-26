@@ -247,6 +247,24 @@ h1 em, h2 em { color: var(--blue-ink); font-style: normal; }
   color: var(--navy);
 }
 .hero .button-primary { border-color: var(--cyan); background: var(--cyan); }
+@supports (offset-path: inset(0)) {
+  .button-beam:is(:hover, :focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 2.4rem;
+    height: 3px;
+    offset-path: inset(1px round .25rem 1.05rem .25rem .25rem);
+    background: linear-gradient(90deg, transparent, white 50%, transparent);
+    pointer-events: none;
+    opacity: 0;
+    animation: button-edge-beam .88s ease-out;
+  }
+}
+@keyframes button-edge-beam {
+  14%, 75% { opacity: .95; }
+  to { offset-distance: 100%; }
+}
 .hero .actions { margin-top: 1.45rem; }
 .hero .actions > .text-link {
   display: inline-flex;
@@ -456,6 +474,16 @@ h1 em, h2 em { color: var(--blue-ink); font-style: normal; }
   overflow: hidden;
   background: radial-gradient(ellipse at 92% 18%, #2822a4, transparent 70%), var(--benefits-surface);
 }
+.benefits::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.87' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h160v160H0z' filter='url(%23grain)'/%3E%3C/svg%3E") 0 0 / 160px 160px;
+  opacity: .13;
+  mask-image: radial-gradient(ellipse 52% 72% at 48% 66%, #000, transparent 90%);
+  pointer-events: none;
+}
 .benefits-grid { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: start; }
 .benefit-intro { padding-block-end: clamp(8rem, 17vw, 15rem); }
 .benefits .lead { max-width: 27rem; color: #d7e9f3; }
@@ -628,11 +656,11 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
   overflow: hidden;
   border-bottom: 1px solid #d6e4eb;
   background: transparent;
-  transition: background-color .2s;
+  transition: background-color .24s ease, box-shadow .24s ease;
 }
 .faq details[open] {
-  background: var(--blue-haze);
-  box-shadow: inset .18rem 0 #536acb;
+  background: #eef3ff;
+  box-shadow: inset .2rem 0 #536acb;
 }
 .faq details:last-child { border-bottom: 0; }
 .faq summary { min-height: 4.35rem; padding: .92rem var(--question-inset); line-height: 1.35; }
@@ -655,9 +683,13 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
 .faq details[open] .faq-toggle::after { transform: rotate(0); }
 @supports selector(details::details-content) and (interpolate-size: allow-keywords) {
   .faq details { interpolate-size: allow-keywords; }
-  .faq details::details-content { block-size: 0; overflow: clip; transition: block-size .28s ease, content-visibility .28s allow-discrete; }
-  .faq details[open]::details-content { block-size: auto; }
-  .faq details[open] > p { animation: none; }
+  .faq details::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: block-size .32s cubic-bezier(.22, .72, .25, 1), opacity .18s ease, content-visibility .32s allow-discrete;
+  }
+  .faq details[open]::details-content { block-size: auto; opacity: 1; }
 }
 .faq details p {
   max-width: 61ch;
@@ -740,7 +772,8 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
   color: var(--cyan);
   font-size: .9rem;
 }
-.review-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.75rem, 1.7vw, 1.35rem); margin: 0; padding: 0; list-style: none; touch-action: pan-y pinch-zoom; }
+.review-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.75rem, 1.7vw, 1.35rem); margin: 0; padding: 0; list-style: none; touch-action: pan-y pinch-zoom; translate: var(--review-drag, 0px); transition: translate .2s ease-out; }
+.review-list[data-dragging] { transition: none; user-select: none; }
 .review-card {
   display: flex;
   flex-direction: column;
@@ -793,8 +826,6 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
 .review-author p { display: contents; }
 .review-author strong { font-size: .94rem; line-height: 1.35; }
 .review-author a { justify-self: end; color: #185abc; font-size: .85rem; white-space: nowrap; }
-.review-list[data-direction] .review-card:not([hidden]) { animation: review-slide .32s cubic-bezier(.22, .65, .3, 1) both; }
-.review-list[data-direction="previous"] { --review-slide: -1rem; }
 .review-controls { display: flex; align-items: center; justify-content: center; gap: clamp(.55rem, 1.05vw, .85rem); margin-top: clamp(1.1rem, 2.5vw, 1.9rem); }
 .review-position { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 4.65rem; text-align: center; font-size: .875rem; white-space: nowrap; }
 .review-controls button {
@@ -884,6 +915,17 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
   transition: border-color .18s, box-shadow .18s;
 }
 .contact-form textarea { min-height: 6rem; resize: vertical; }
+.field-control { position: relative; }
+.field-control:focus-within::after {
+  content: "";
+  position: absolute;
+  inset: auto .45rem 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #315bc9 28%, #63def1 52%, transparent) -9rem 0 / 9rem 100% no-repeat;
+  pointer-events: none;
+  animation: field-edge-beam .65s ease-out;
+}
+@keyframes field-edge-beam { to { background-position: calc(100% + 9rem) 0; } }
 .contact-form :is(input, textarea):focus { border-color: var(--blue-ink); box-shadow: 0 0 0 .18rem #757fd444; }
 .contact-form :is(input, textarea):focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 1px; }
 .contact-form .form-submit {
@@ -973,7 +1015,9 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
   .experience-grid.enter-view :is(.experience-intro, .experience-details),
   .technique-grid.enter-view .technique-copy { animation: arrive .68s cubic-bezier(.2, .65, .25, 1) both; }
   .machine.enter-view .machine-contour { animation: laser-trace 1.45s .18s ease-in-out both; }
-  details[open] > p { animation: photo-in .23s ease-out both; }
+  @supports not (selector(details::details-content) and (interpolate-size: allow-keywords)) {
+    .faq details[open] > p { animation: photo-in .23s ease-out both; }
+  }
   @keyframes arrive {
     from { opacity: .48; transform: translateY(.8rem); }
     to { opacity: 1; transform: translateY(0); }
@@ -990,10 +1034,6 @@ h3 { font-size: var(--detail-title-size); font-weight: 700; line-height: 1.3; ma
     to { opacity: 1; }
   }
   @keyframes loader-orbit { to { transform: rotate(1turn); } }
-}
-@keyframes review-slide {
-  from { opacity: .5; transform: translateX(var(--review-slide, 1rem)); }
-  to { opacity: 1; transform: translateX(0); }
 }
 @keyframes menu-glow {
   from { opacity: .46; transform: translate(7%, 2%) rotate(-22deg) scale(.94); }

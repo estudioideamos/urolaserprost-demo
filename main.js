@@ -133,6 +133,7 @@ let reviewTimer;
 let reviewVisible = false;
 let reviewHovered = false;
 let reviewPaused = !motionPreference.matches;
+let reviewTransition;
 
 function firstReviewOnPage() {
   return Math.max(0, Math.min(reviewPage * reviewsPerPage, reviewItems.length - reviewsPerPage));
@@ -140,7 +141,7 @@ function firstReviewOnPage() {
 
 function showReviews(index, announce = false) {
   const pages = Math.ceil(reviewItems.length / reviewsPerPage);
-  if (index !== reviewPage) reviewList.dataset.direction = index > reviewPage ? 'next' : 'previous';
+  const direction = Math.sign(index - reviewPage);
   reviewPage = (index + pages) % pages;
   const first = firstReviewOnPage();
   const end = Math.min(first + reviewsPerPage, reviewItems.length);
@@ -153,6 +154,13 @@ function showReviews(index, announce = false) {
   reviewPosition.textContent = `${first + 1}–${end} de ${reviewItems.length}`;
   if (announce) {
     reviewStatus.textContent = `Testimonios ${first + 1} a ${end} de ${reviewItems.length}.`;
+  }
+  if (direction && motionPreference.matches) {
+    reviewTransition?.cancel();
+    reviewTransition = reviewList.animate([
+      { transform: `translateX(${direction * 28}px)`, opacity: .62 },
+      { transform: 'translateX(0)', opacity: 1 },
+    ], { duration: 310, easing: 'cubic-bezier(.22,.65,.3,1)' });
   }
 }
 
@@ -185,20 +193,41 @@ reviewControls.addEventListener('click', (event) => {
   stepReviews(Number(step.dataset.reviewStep));
 });
 
+reviewControls.addEventListener('keydown', (event) => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  stepReviews(event.key === 'ArrowRight' ? 1 : -1);
+});
+
 let swipeStart;
 let lastSwipe = -Infinity;
 reviewList.addEventListener('pointerdown', (event) => {
   if (event.pointerType !== 'touch' || !event.isPrimary) return;
   swipeStart = event;
 });
-reviewList.addEventListener('pointercancel', () => {
+
+function clearReviewDrag() {
   swipeStart = undefined;
+  reviewList.removeAttribute('data-dragging');
+  reviewList.style.removeProperty('--review-drag');
+}
+
+reviewList.addEventListener('pointermove', (event) => {
+  if (!swipeStart || swipeStart.pointerId !== event.pointerId || !motionPreference.matches) return;
+  const dx = event.clientX - swipeStart.clientX;
+  const dy = event.clientY - swipeStart.clientY;
+  if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+  pauseReviews();
+  reviewTransition?.cancel();
+  reviewList.dataset.dragging = '';
+  reviewList.style.setProperty('--review-drag', `${Math.max(-36, Math.min(36, dx * .34))}px`);
 });
+reviewList.addEventListener('pointercancel', clearReviewDrag);
 reviewList.addEventListener('pointerup', (event) => {
   if (!swipeStart || swipeStart.pointerId !== event.pointerId) return;
   const dx = event.clientX - swipeStart.clientX;
   const dy = event.clientY - swipeStart.clientY;
-  swipeStart = undefined;
+  clearReviewDrag();
   if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
   lastSwipe = performance.now();
   stepReviews(dx < 0 ? 1 : -1);
@@ -227,7 +256,11 @@ reviews.addEventListener('focusin', (event) => {
   if (!reviews.contains(event.relatedTarget)) pauseReviews();
 });
 motionPreference.addEventListener('change', (event) => {
-  if (!event.matches) pauseReviews();
+  if (!event.matches) {
+    pauseReviews();
+    reviewTransition?.cancel();
+    clearReviewDrag();
+  }
 });
 document.addEventListener('visibilitychange', scheduleReview);
 
