@@ -4,6 +4,39 @@ const header = menuButton.closest('header');
 const navLinks = navigation.querySelector('.nav-links');
 const hero = document.querySelector('.hero');
 const motionPreference = matchMedia('(prefers-reduced-motion: no-preference)');
+const smoothWheelPreference = matchMedia('(any-pointer: fine) and (any-hover: hover) and (prefers-reduced-motion: no-preference)');
+let wheelScroll;
+let wheelScript;
+
+function syncWheelScroll() {
+  if (!smoothWheelPreference.matches) {
+    wheelScroll?.destroy();
+    wheelScroll = undefined;
+    return;
+  }
+  if (wheelScroll) return;
+  if (window.Lenis) {
+    wheelScroll = new window.Lenis({
+      autoRaf: true,
+      smoothWheel: true,
+      wheelMultiplier: .72,
+      duration: 1.16,
+      syncTouch: false,
+      stopInertiaOnNavigate: true,
+    });
+  } else if (!wheelScript) {
+    wheelScript = document.createElement('script');
+    wheelScript.src = 'assets/lenis-1-3-32.js';
+    wheelScript.addEventListener('load', syncWheelScroll, { once: true });
+    document.head.append(wheelScript);
+  }
+}
+
+window.addEventListener('load', () => {
+  syncWheelScroll();
+  smoothWheelPreference.addEventListener('change', syncWheelScroll);
+}, { once: true });
+
 const destinations = Array.from(navigation.querySelectorAll('a'), (link) => ({
   link,
   section: document.querySelector(link.hash),
@@ -115,6 +148,23 @@ document.querySelectorAll('.section > .shell').forEach((section) => {
 
 const machine = document.querySelector('.machine');
 const machinePhoto = machine.querySelector('img');
+const machineTrigger = machine.querySelector('.machine-trigger');
+const machineDialog = document.querySelector('#machine-dialog');
+if (typeof machineDialog.showModal === 'function') {
+  const detailPhoto = machineDialog.querySelector('img');
+  machineTrigger.hidden = false;
+  machineTrigger.addEventListener('click', () => {
+    wheelScroll?.reset();
+    if (!detailPhoto.hasAttribute('src')) detailPhoto.src = machinePhoto.src;
+    machineDialog.showModal();
+  });
+  machineDialog.addEventListener('close', () => machineTrigger.focus({ preventScroll: true }));
+  machineDialog.addEventListener('click', (event) => {
+    if (event.target !== machineDialog) return;
+    const { left, right, top, bottom } = machineDialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) machineDialog.close();
+  });
+}
 if (machinePhoto.complete && machinePhoto.naturalWidth) {
   sectionObserver.observe(machine);
 } else {
@@ -303,9 +353,18 @@ for (const button of document.querySelectorAll('.contact-copy')) {
 const guidePanel = document.querySelector('#guide-panel');
 const guideTrigger = document.querySelector('.guide-trigger');
 if (typeof guidePanel.showModal === 'function') {
-  guidePanel.append(document.querySelector('#guide-sources'));
+  const guideArt = guidePanel.querySelector('.guide-art');
+  const guidePhoto = guideArt.querySelector('img');
+  guideArt.before(document.querySelector('#guide-sources'));
   guideTrigger.hidden = false;
-  guideTrigger.addEventListener('click', () => guidePanel.showModal());
+  guideTrigger.addEventListener('click', () => {
+    wheelScroll?.reset();
+    if (!guidePhoto.hasAttribute('src')) {
+      guidePhoto.srcset = guidePhoto.dataset.srcset;
+      guidePhoto.src = guidePhoto.dataset.src;
+    }
+    guidePanel.showModal();
+  });
   guidePanel.addEventListener('close', () => guideTrigger.focus({ preventScroll: true }));
   guidePanel.addEventListener('click', (event) => {
     if (event.target === guidePanel && event.clientX < guidePanel.getBoundingClientRect().left) guidePanel.close();
@@ -363,8 +422,10 @@ form.addEventListener('submit', (event) => {
   link.href = url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
-  link.textContent = 'Abrir WhatsApp de nuevo';
-  status.replaceChildren('Confirmá el envío en WhatsApp. ', link);
+  link.textContent = 'Volver a abrir WhatsApp';
+  const title = document.createElement('strong');
+  title.textContent = 'Tu mensaje está listo.';
+  status.replaceChildren(title, 'Confirmá el envío en WhatsApp.', link);
   link.click();
 });
 

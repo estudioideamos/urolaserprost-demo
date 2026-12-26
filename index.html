@@ -2,7 +2,7 @@
 <html lang="es-AR" data-palette-preview>
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; media-src 'none'; worker-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin">
   <meta name="robots" content="noindex, nofollow">
@@ -28,8 +28,8 @@
         imagesizes="100vw" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/roboto.woff2" crossorigin>
   <script src="palette.js?v=1"></script>
-  <link rel="stylesheet" href="styles.css?v=66">
-  <script src="main.js?v=16" defer></script>
+  <link rel="stylesheet" href="styles.css?v=67">
+  <script src="main.js?v=17" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -37,7 +37,18 @@
     "@id": "https://estudioideamos.github.io/urolaserprost-demo/#pagina",
     "url": "https://estudioideamos.github.io/urolaserprost-demo/",
     "name": "Cirugía láser de próstata HoLEP en Buenos Aires",
+    "description": "Información sobre la técnica HoLEP, sus indicaciones y el equipo de Uro Laser Prost en Buenos Aires.",
     "inLanguage": "es-AR",
+    "primaryImageOfPage": {
+      "@type": "ImageObject",
+      "contentUrl": "https://estudioideamos.github.io/urolaserprost-demo/assets/portada-palermo.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    "citation": [
+      "https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts/chapter/disease-management",
+      "https://www.auajournals.org/doi/full/10.1097/JU.0000000000003698"
+    ],
     "mainEntity": {
       "@type": "SurgicalProcedure",
       "name": "Enucleación prostática con láser de holmio",
@@ -80,7 +91,7 @@
     <div class="shell header-inner">
       <a class="logo" href="#inicio"><img src="assets/logo-ulr.webp" srcset="assets/logo-ulr-240.webp 240w, assets/logo-ulr.webp 448w" sizes="(max-width: 48rem) 11.4rem, 12.1rem" alt="Uro Laser Prost, inicio" width="448" height="73"></a>
       <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" hidden>Menú <span class="menu-icon" aria-hidden="true"></span></button>
-      <nav id="nav" aria-label="Navegación principal">
+      <nav id="nav" aria-label="Navegación principal" data-lenis-prevent>
         <span class="mobile-nav-art" aria-hidden="true"><img src="assets/iso.webp" width="228" height="228" alt="" loading="lazy" decoding="async"></span>
         <ul class="nav-links">
           <li><a href="#tecnica">La técnica</a></li>
@@ -137,16 +148,19 @@
               <div><h3>Cuándo se evalúa</h3><p>En consulta se tienen en cuenta los síntomas, el tamaño de la próstata y la respuesta a tratamientos previos.</p><a class="text-link" href="#indicaciones">Ver indicaciones</a></div>
             </div>
             <a class="button button-dark technique-contact" href="https://wa.link/imbxip">Agendá tu consulta</a>
-            <button class="guide-trigger" type="button" aria-haspopup="dialog" aria-controls="guide-panel" hidden>Ver guías clínicas <span aria-hidden="true">↗</span></button>
+            <button class="guide-trigger" type="button" aria-haspopup="dialog" aria-controls="guide-panel" hidden>Ver guías clínicas</button>
             <div class="source-links" id="guide-sources">
               <p>Las guías clínicas europeas y estadounidenses incluyen HoLEP entre las opciones quirúrgicas para tratar la hiperplasia prostática benigna.</p>
-              <a class="text-link" href="https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts/chapter/disease-management">Guías europeas (EAU)</a>
-              <a class="text-link" href="https://www.auajournals.org/doi/full/10.1097/JU.0000000000003698">Guías estadounidenses (AUA)</a>
+              <a class="text-link" href="https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts/chapter/disease-management"><span>Guías europeas</span> <span class="guide-code">EAU</span></a>
+              <a class="text-link" href="https://www.auajournals.org/doi/full/10.1097/JU.0000000000003698"><span>Guías estadounidenses</span> <span class="guide-code">AUA</span></a>
             </div>
-            <dialog class="guide-panel" id="guide-panel" aria-labelledby="guide-title">
+            <dialog class="guide-panel" id="guide-panel" aria-labelledby="guide-title" data-lenis-prevent>
               <div class="guide-heading">
                 <h2 id="guide-title">Guías clínicas</h2>
-                <form method="dialog"><button class="guide-close" aria-label="Cerrar guías clínicas" autofocus>×</button></form>
+                <form method="dialog"><button class="guide-close" aria-label="Cerrar guías clínicas">×</button></form>
+              </div>
+              <div class="guide-art" aria-hidden="true">
+                <img data-src="assets/guias-editorial-960.avif" data-srcset="assets/guias-editorial-480.avif 480w, assets/guias-editorial-960.avif 960w" sizes="(max-width: 29rem) 100vw, 29rem" width="960" height="540" alt="" decoding="async">
               </div>
             </dialog>
           </div>
@@ -164,7 +178,15 @@
               </svg>
             </div>
             <figcaption>Equipo de láser de holmio <strong>Cyber Ho</strong></figcaption>
+            <button class="machine-trigger" type="button" aria-haspopup="dialog" aria-controls="machine-dialog" hidden>Ver equipo en detalle</button>
           </figure>
+          <dialog class="machine-dialog" id="machine-dialog" aria-labelledby="machine-dialog-title" data-lenis-prevent>
+            <div class="guide-heading">
+              <h2 id="machine-dialog-title">Equipo Cyber Ho</h2>
+              <form method="dialog"><button class="guide-close" aria-label="Cerrar vista del equipo">×</button></form>
+            </div>
+            <img class="machine-dialog-photo" width="850" height="768" alt="Equipo Cyber Ho de láser de holmio" decoding="async">
+          </dialog>
         </div>
       </section>
     </div>
@@ -305,12 +327,19 @@
           </div>
         </div>
         <div class="reviews-scene" aria-hidden="true">
-          <img class="reviews-scene-photo" src="assets/palermo-resenas-agua.webp"
-               srcset="assets/palermo-resenas-agua-480.webp 480w, assets/palermo-resenas-agua.webp 800w"
-               sizes="(min-width: 72rem) 29vw, (max-width: 48rem) 100vw, 720px"
-               alt="" width="800" height="1200" loading="lazy" decoding="async">
-          <img class="reviews-scene-portrait" src="assets/palermo-resenas-agua-recorte.webp"
-               alt="" width="800" height="1200" loading="lazy" decoding="async">
+          <picture>
+            <source type="image/avif" srcset="assets/palermo-resenas-agua-480.avif 480w, assets/palermo-resenas-agua.avif 800w"
+                    sizes="(min-width: 72rem) 29vw, (max-width: 48rem) 100vw, 720px">
+            <img class="reviews-scene-photo" src="assets/palermo-resenas-agua.webp"
+                 srcset="assets/palermo-resenas-agua-480.webp 480w, assets/palermo-resenas-agua.webp 800w"
+                 sizes="(min-width: 72rem) 29vw, (max-width: 48rem) 100vw, 720px"
+                 alt="" width="800" height="1200" loading="lazy" decoding="async">
+          </picture>
+          <picture>
+            <source type="image/avif" media="(min-width: 72rem)" srcset="assets/palermo-resenas-agua-recorte.avif">
+            <img class="reviews-scene-portrait" src="assets/palermo-resenas-agua-recorte.webp"
+                 alt="" width="800" height="1200" loading="lazy" decoding="async">
+          </picture>
         </div>
         <div class="review-carousel" data-review-carousel role="group" aria-label="Reseñas de pacientes">
           <ul class="review-list" id="review-list">
@@ -414,7 +443,7 @@
             </div>
             <div>
               <label for="mensaje">Mensaje</label>
-              <div class="field-control"><textarea id="mensaje" name="mensaje" rows="3" maxlength="800" aria-describedby="mensaje-error" required></textarea></div>
+              <div class="field-control"><textarea id="mensaje" name="mensaje" rows="3" maxlength="800" aria-describedby="mensaje-error" data-lenis-prevent required></textarea></div>
               <p class="field-error" id="mensaje-error" hidden></p>
             </div>
           </div>
@@ -442,7 +471,7 @@
       </div>
     </div>
   </footer>
-  <details class="palette-switcher" hidden>
+  <details class="palette-switcher" data-lenis-prevent hidden>
     <summary title="Paletas de color"><span class="palette-dot" aria-hidden="true"></span><span class="visually-hidden">Paletas de color</span></summary>
     <fieldset class="palette-options">
       <legend class="visually-hidden">Paletas de color</legend>

@@ -25,6 +25,7 @@ const revisions = new Map([
 const html = previewHtml
   .replace(' data-palette-preview', '')
   .replace(/^\s*<script src="palette\.js\?v=\d+"><\/script>\r?\n/m, '')
+  .replace(/^  <details class="palette-switcher"[^>]*>[\s\S]*?<\/details>\r?\n/m, '')
   .replace(previewRobots, [
     '<meta name="robots" content="max-image-preview:large">',
     `  <link rel="canonical" href="${productionUrl}">`,
@@ -52,10 +53,11 @@ const sitemap = [
   '',
 ].join('\n');
 
-const assets = new Set(`${html}\n${css}`.match(/assets\/[a-z0-9-]+\.[a-z0-9]+/gi) ?? []);
+const assets = new Set(`${html}\n${css}\n${js}`.match(/assets\/[a-z0-9-]+\.[a-z0-9]+/gi) ?? []);
 assets.add('assets/roboto-OFL.txt');
 assets.add('assets/poppins-OFL.txt');
 assets.add('assets/oswald-OFL.txt');
+assets.add('assets/lenis-MIT.txt');
 
 await mkdir(new URL('assets/', output), { recursive: true });
 await Promise.all([
