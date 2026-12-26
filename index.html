@@ -27,8 +27,8 @@
         imagesrcset="assets/portada-palermo-800.avif 800w, assets/portada-palermo-1120.avif 1120w, assets/portada-palermo-1536.avif 1536w"
         imagesizes="100vw" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/roboto.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=58">
-  <script src="main.js?v=13" defer></script>
+  <link rel="stylesheet" href="styles.css?v=59">
+  <script src="main.js?v=14" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -130,10 +130,14 @@
           <div class="technique-copy">
             <p class="eyebrow">La técnica HoLEP</p>
             <h2 id="tecnica-titulo">Precisión láser para <em>recuperar bienestar</em></h2>
-            <p class="lead">La enucleación prostática con láser de holmio libera el paso de la orina al retirar el tejido que lo obstruye. El equipo accede por la uretra, sin incisiones externas.</p>
-            <p>Las guías clínicas europeas y estadounidenses incluyen HoLEP entre las opciones quirúrgicas para tratar la hiperplasia prostática benigna.</p>
+            <div class="technique-explainer">
+              <div><h3>Qué es HoLEP</h3><p>La enucleación prostática con láser de holmio libera el paso de la orina al retirar el tejido que lo obstruye.</p></div>
+              <div><h3>Cómo se realiza</h3><p>El equipo accede por la uretra, por vía endoscópica y sin incisiones externas.</p></div>
+              <div><h3>Cuándo se evalúa</h3><p>En consulta se tienen en cuenta los síntomas, el tamaño de la próstata y la respuesta a tratamientos previos.</p><a class="text-link" href="#indicaciones">Ver indicaciones</a></div>
+            </div>
             <a class="button button-dark technique-contact" href="https://wa.link/imbxip">Agendá tu consulta</a>
             <div class="source-links">
+              <p>Las guías clínicas europeas y estadounidenses incluyen HoLEP entre las opciones quirúrgicas para tratar la hiperplasia prostática benigna.</p>
               <a class="text-link" href="https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts/chapter/disease-management">Guías europeas (EAU)</a>
               <a class="text-link" href="https://www.auajournals.org/doi/full/10.1097/JU.0000000000003698">Guías estadounidenses (AUA)</a>
             </div>
@@ -182,12 +186,10 @@
           <p class="experience-byline"><strong>Dr. Marcelo Malventano</strong><span>Urólogo</span></p>
         </div>
         <div class="experience-visual">
-          <div class="experience-portrait">
-            <img src="assets/malventano-editorial.webp"
-                 srcset="assets/malventano-editorial-480.webp 480w, assets/malventano-editorial.webp 960w"
-                 sizes="(width < 64rem) 100vw, 54vw"
-                 alt="El Dr. Marcelo Malventano escribiendo en su consultorio" width="960" height="1014" loading="lazy" decoding="async">
-          </div>
+          <img src="assets/quirofano-editorial.webp"
+               srcset="assets/quirofano-editorial-640.webp 640w, assets/quirofano-editorial.webp 1200w"
+               sizes="(width < 64rem) 100vw, 60vw"
+               alt="" width="1200" height="675" loading="lazy" decoding="async">
         </div>
         <div class="experience-details">
           <div>
@@ -367,17 +369,34 @@
 
     <section class="section contact" id="contacto" aria-labelledby="contacto-titulo" tabindex="-1">
       <div class="shell contact-grid">
-        <div>
+        <div class="contact-info">
           <p class="eyebrow">Contacto</p>
           <h2 id="contacto-titulo">Agendá tu <em>primera consulta</em></h2>
           <p class="lead">Escribinos para coordinar un turno y conversar con el equipo sobre tu caso.</p>
           <a class="button button-primary" href="https://wa.link/imbxip">Escribinos por WhatsApp</a>
+          <div class="office-selector">
+            <h3 id="office-title">Consultorios</h3>
+            <div class="office-tabs" aria-labelledby="office-title" hidden>
+              <button type="button" id="office-tab-caba" aria-controls="office-caba">CABA</button>
+              <button type="button" id="office-tab-oeste" aria-controls="office-oeste">Zona Oeste</button>
+            </div>
+            <div class="office-panel" id="office-caba" aria-labelledby="office-tab-caba">
+              <h4>CABA</h4>
+              <p>Villa Luro · Almagro · Flores · Centro/Obelisco</p>
+              <p>Centro/Obelisco · Av. Callao 420, piso 12 A</p>
+              <a class="text-link" href="https://www.google.com/maps?cid=11417779041001538476&amp;hl=es&amp;gl=AR" aria-label="Cómo llegar al consultorio de Av. Callao">Cómo llegar</a>
+            </div>
+            <div class="office-panel" id="office-oeste" aria-labelledby="office-tab-oeste">
+              <h4>Zona Oeste</h4>
+              <p>Castelar</p>
+              <a class="text-link" href="https://wa.me/5491158328989?text=Hola%2C%20quisiera%20consultar%20la%20direcci%C3%B3n%20del%20consultorio%20de%20Castelar.">Consultar dirección</a>
+            </div>
+          </div>
           <dl class="contact-list">
-            <div><dt>CABA</dt><dd>Villa Luro · Almagro · Flores · Centro/Obelisco</dd></div>
-            <div><dt>Zona Oeste</dt><dd>Castelar</dd></div>
-            <div><dt>Teléfono</dt><dd><a href="tel:+5491158328989">+54 9 11 5832-8989</a></dd></div>
-            <div><dt>Correo</dt><dd><a href="mailto:info@urolaserprost.com.ar">info@urolaserprost.com.ar</a></dd></div>
+            <div><dt>Teléfono</dt><dd><a href="tel:+5491158328989">+54 9 11 5832-8989</a><button class="contact-copy" type="button" aria-label="Copiar teléfono" hidden></button></dd></div>
+            <div><dt>Correo</dt><dd><a href="mailto:info@urolaserprost.com.ar">info@urolaserprost.com.ar</a><button class="contact-copy" type="button" aria-label="Copiar correo" hidden></button></dd></div>
           </dl>
+          <p class="copy-status" role="status"></p>
         </div>
         <form id="contact-form" class="contact-form" aria-labelledby="contact-form-title" method="post" hidden>
           <div class="form-heading">

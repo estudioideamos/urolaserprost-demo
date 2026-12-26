@@ -1,6 +1,7 @@
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#nav');
 const header = menuButton.closest('header');
+const navLinks = navigation.querySelector('.nav-links');
 const hero = document.querySelector('.hero');
 const motionPreference = matchMedia('(prefers-reduced-motion: no-preference)');
 const destinations = Array.from(navigation.querySelectorAll('a'), (link) => ({
@@ -21,7 +22,7 @@ function updateCurrentLink() {
   const scrollLength = document.scrollingElement.scrollHeight - window.innerHeight;
   const progress = scrollLength > 0 ? Math.min(1, scrollTop / scrollLength) : 0;
   const zoomProgress = motionPreference.matches ? Math.min(1, scrollTop / Math.min(420, hero.offsetHeight * .75)) : 0;
-  const readingLine = header.offsetHeight + 24;
+  const readingLine = header.offsetHeight + 34;
   const active = destinations.find(({ section }) => {
     const { top, bottom } = section.getBoundingClientRect();
     return top <= readingLine && bottom > readingLine;
@@ -37,6 +38,17 @@ function updateCurrentLink() {
     currentZoom = nextZoom;
   }
   const nextLink = active?.link ?? null;
+  const showIndicator = !compactMenu.matches && navLinks.contains(nextLink);
+  navLinks.toggleAttribute('data-active-link', showIndicator);
+  if (showIndicator) {
+    const padding = parseFloat(getComputedStyle(nextLink).paddingInlineStart);
+    const position = `${nextLink.offsetLeft + padding}px`;
+    const width = `${nextLink.offsetWidth - 2 * padding}px`;
+    if (position !== navLinks.style.getPropertyValue('--nav-indicator-position') || width !== navLinks.style.getPropertyValue('--nav-indicator-width')) {
+      navLinks.style.setProperty('--nav-indicator-position', position);
+      navLinks.style.setProperty('--nav-indicator-width', width);
+    }
+  }
   if (currentLink === nextLink) return;
   currentLink?.removeAttribute('aria-current');
   nextLink?.setAttribute('aria-current', 'location');
@@ -269,6 +281,63 @@ const reviewObserver = new IntersectionObserver(([entry]) => {
   scheduleReview();
 }, { threshold: .25 });
 reviewObserver.observe(reviews);
+
+const officeTabs = document.querySelector('.office-tabs');
+const officeButtons = [...officeTabs.querySelectorAll('button')];
+const officePanels = officeButtons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+
+function showOffice(index) {
+  officeTabs.dataset.zone = index;
+  officeButtons.forEach((button, position) => {
+    const active = index === position;
+    button.setAttribute('aria-selected', String(active));
+    button.tabIndex = active ? 0 : -1;
+    officePanels[position].hidden = !active;
+  });
+}
+
+officeTabs.setAttribute('role', 'tablist');
+officeButtons.forEach((button, index) => {
+  button.setAttribute('role', 'tab');
+  officePanels[index].setAttribute('role', 'tabpanel');
+  button.addEventListener('click', () => showOffice(index));
+});
+officeTabs.addEventListener('keydown', (event) => {
+  const index = officeButtons.indexOf(event.target);
+  if (index < 0) return;
+  const last = officeButtons.length - 1;
+  let next;
+  switch (event.key) {
+    case 'ArrowRight': next = index === last ? 0 : index + 1; break;
+    case 'ArrowLeft': next = index === 0 ? last : index - 1; break;
+    case 'Home': next = 0; break;
+    case 'End': next = last; break;
+    default: return;
+  }
+  event.preventDefault();
+  showOffice(next);
+  officeButtons[next].focus();
+});
+showOffice(0);
+officeTabs.hidden = false;
+
+const copyStatus = document.querySelector('.copy-status');
+let copyStatusTimer;
+for (const button of document.querySelectorAll('.contact-copy')) {
+  if (!navigator.clipboard?.writeText) break;
+  const link = button.previousElementSibling;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    clearTimeout(copyStatusTimer);
+    try {
+      await navigator.clipboard.writeText(link.textContent.trim());
+      copyStatus.textContent = link.protocol === 'tel:' ? 'Teléfono copiado.' : 'Correo copiado.';
+    } catch {
+      copyStatus.textContent = 'No se pudo copiar. Podés seleccionar el dato y copiarlo.';
+    }
+    copyStatusTimer = setTimeout(() => { copyStatus.textContent = ''; }, 3500);
+  });
+}
 
 const form = document.querySelector('#contact-form');
 const status = document.querySelector('#contact-status');
