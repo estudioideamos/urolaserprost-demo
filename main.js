@@ -300,10 +300,39 @@ for (const button of document.querySelectorAll('.contact-copy')) {
   });
 }
 
+const guidePanel = document.querySelector('#guide-panel');
+const guideTrigger = document.querySelector('.guide-trigger');
+if (typeof guidePanel.showModal === 'function') {
+  guidePanel.append(document.querySelector('#guide-sources'));
+  guideTrigger.hidden = false;
+  guideTrigger.addEventListener('click', () => guidePanel.showModal());
+  guidePanel.addEventListener('close', () => guideTrigger.focus({ preventScroll: true }));
+  guidePanel.addEventListener('click', (event) => {
+    if (event.target === guidePanel && event.clientX < guidePanel.getBoundingClientRect().left) guidePanel.close();
+  });
+}
+
 const form = document.querySelector('#contact-form');
 const status = document.querySelector('#contact-status');
 const floatingWhatsApp = document.querySelector('.whatsapp-float');
+const validatedFields = ['nombre', 'email', 'mensaje'].map(name => form.elements.namedItem(name));
 
+function validateContactField(field) {
+  let message = '';
+  if (field.required && !field.value.trim()) {
+    message = field.name === 'nombre' ? 'Ingresá tu nombre.' : 'Escribí un mensaje.';
+  } else if (field.validity.typeMismatch) {
+    message = 'Ingresá un correo electrónico válido.';
+  }
+  const error = document.getElementById(`${field.id}-error`);
+  error.textContent = message;
+  error.hidden = !message;
+  if (message) field.setAttribute('aria-invalid', 'true');
+  else field.removeAttribute('aria-invalid');
+  return !message;
+}
+
+form.noValidate = true;
 form.hidden = false;
 const formActionObserver = new IntersectionObserver(([entry]) => {
   floatingWhatsApp.classList.toggle('is-secondary', entry.intersectionRatio >= .75);
@@ -312,17 +341,14 @@ formActionObserver.observe(form.querySelector('.form-submit'));
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
+  const invalidFields = validatedFields.filter(field => !validateContactField(field));
+  if (invalidFields.length) {
+    invalidFields[0].focus();
+    return;
+  }
   const fields = new FormData(form);
   const name = fields.get('nombre').trim();
   const message = fields.get('mensaje').trim();
-  const requiredField = !name ? form.elements.nombre : form.elements.mensaje;
-
-  if (!name || !message) {
-    requiredField.setCustomValidity('Completá este campo.');
-    requiredField.reportValidity();
-    return;
-  }
-
   const email = fields.get('email').trim();
   const phone = fields.get('telefono').trim();
   const text = [
@@ -343,6 +369,12 @@ form.addEventListener('submit', (event) => {
 });
 
 form.addEventListener('input', (event) => {
-  event.target.setCustomValidity('');
+  if (event.target.hasAttribute('aria-invalid')) validateContactField(event.target);
   status.replaceChildren();
 });
+
+for (const field of validatedFields) {
+  field.addEventListener('blur', () => {
+    if (field.value) validateContactField(field);
+  });
+}
