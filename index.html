@@ -28,7 +28,7 @@
         imagesizes="100vw" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/roboto.woff2" crossorigin>
   <script src="palette.js?v=1"></script>
-  <link rel="stylesheet" href="styles.css?v=65">
+  <link rel="stylesheet" href="styles.css?v=66">
   <script src="main.js?v=16" defer></script>
   <script type="application/ld+json">
   {
@@ -443,9 +443,10 @@
     </div>
   </footer>
   <details class="palette-switcher" hidden>
-    <summary><span class="palette-dot" aria-hidden="true"></span>Paletas <span class="palette-chevron" aria-hidden="true"></span></summary>
+    <summary title="Paletas de color"><span class="palette-dot" aria-hidden="true"></span><span class="visually-hidden">Paletas de color</span></summary>
     <fieldset class="palette-options">
-      <legend class="visually-hidden">Paleta de color</legend>
+      <legend class="visually-hidden">Paletas de color</legend>
+      <p class="palette-options-title" aria-hidden="true">Paletas de color</p>
       <label><input type="radio" name="paleta" value="original" checked><span class="palette-swatch" aria-hidden="true"></span>Índigo original</label>
       <label><input type="radio" name="paleta" value="petroleo"><span class="palette-swatch" aria-hidden="true"></span>Azul petróleo</label>
       <label><input type="radio" name="paleta" value="luminoso"><span class="palette-swatch" aria-hidden="true"></span>Azul luminoso</label>
