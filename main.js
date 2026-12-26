@@ -282,45 +282,6 @@ const reviewObserver = new IntersectionObserver(([entry]) => {
 }, { threshold: .25 });
 reviewObserver.observe(reviews);
 
-const officeTabs = document.querySelector('.office-tabs');
-const officeButtons = [...officeTabs.querySelectorAll('button')];
-const officePanels = officeButtons.map(button => document.getElementById(button.getAttribute('aria-controls')));
-
-function showOffice(index) {
-  officeTabs.dataset.zone = index;
-  officeButtons.forEach((button, position) => {
-    const active = index === position;
-    button.setAttribute('aria-selected', String(active));
-    button.tabIndex = active ? 0 : -1;
-    officePanels[position].hidden = !active;
-  });
-}
-
-officeTabs.setAttribute('role', 'tablist');
-officeButtons.forEach((button, index) => {
-  button.setAttribute('role', 'tab');
-  officePanels[index].setAttribute('role', 'tabpanel');
-  button.addEventListener('click', () => showOffice(index));
-});
-officeTabs.addEventListener('keydown', (event) => {
-  const index = officeButtons.indexOf(event.target);
-  if (index < 0) return;
-  const last = officeButtons.length - 1;
-  let next;
-  switch (event.key) {
-    case 'ArrowRight': next = index === last ? 0 : index + 1; break;
-    case 'ArrowLeft': next = index === 0 ? last : index - 1; break;
-    case 'Home': next = 0; break;
-    case 'End': next = last; break;
-    default: return;
-  }
-  event.preventDefault();
-  showOffice(next);
-  officeButtons[next].focus();
-});
-showOffice(0);
-officeTabs.hidden = false;
-
 const copyStatus = document.querySelector('.copy-status');
 let copyStatusTimer;
 for (const button of document.querySelectorAll('.contact-copy')) {
