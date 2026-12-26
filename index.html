@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-AR">
+<html lang="es-AR" data-palette-preview>
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'">
@@ -27,7 +27,8 @@
         imagesrcset="assets/portada-palermo-800.avif 800w, assets/portada-palermo-1120.avif 1120w, assets/portada-palermo-1536.avif 1536w"
         imagesizes="100vw" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/roboto.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=64">
+  <script src="palette.js?v=1"></script>
+  <link rel="stylesheet" href="styles.css?v=65">
   <script src="main.js?v=16" defer></script>
   <script type="application/ld+json">
   {
@@ -441,6 +442,15 @@
       </div>
     </div>
   </footer>
+  <details class="palette-switcher" hidden>
+    <summary><span class="palette-dot" aria-hidden="true"></span>Paletas <span class="palette-chevron" aria-hidden="true"></span></summary>
+    <fieldset class="palette-options">
+      <legend class="visually-hidden">Paleta de color</legend>
+      <label><input type="radio" name="paleta" value="original" checked><span class="palette-swatch" aria-hidden="true"></span>Índigo original</label>
+      <label><input type="radio" name="paleta" value="petroleo"><span class="palette-swatch" aria-hidden="true"></span>Azul petróleo</label>
+      <label><input type="radio" name="paleta" value="luminoso"><span class="palette-swatch" aria-hidden="true"></span>Azul luminoso</label>
+    </fieldset>
+  </details>
   <a class="whatsapp-float" href="https://wa.link/imbxip" aria-label="Agendá tu consulta por WhatsApp" title="Agendá tu consulta por WhatsApp">
     <img src="assets/whatsapp.svg" width="360" height="362" alt="">
   </a>

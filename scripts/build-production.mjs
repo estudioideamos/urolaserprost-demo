@@ -23,6 +23,8 @@ const revisions = new Map([
 ].map(([file, content]) => [file, createHash('sha256').update(content).digest('hex').slice(0, 12)]));
 
 const html = previewHtml
+  .replace(' data-palette-preview', '')
+  .replace(/^\s*<script src="palette\.js\?v=\d+"><\/script>\r?\n/m, '')
   .replace(previewRobots, [
     '<meta name="robots" content="max-image-preview:large">',
     `  <link rel="canonical" href="${productionUrl}">`,
